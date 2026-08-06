@@ -1,0 +1,22 @@
+:root {
+}
+
+.card {
+    aspect-ratio: 0.7142857;
+    font-size: 23px;
+    -unity-font-definition: url("project://database/Assets/UI/Fonts/fortzilla/Fortzilla-Italic.ttf?fileID=12800000&guid=200dd9c572a0cc140b100c77195e2d28&type=3#Fortzilla-Italic");
+    flex-grow: 1;
+    flex-shrink: 1;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgb(0, 0, 0);
+    border-top-color: rgb(0, 0, 0);
+    border-bottom-color: rgb(0, 0, 0);
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+    border-bottom-left-radius: 2px;
+}

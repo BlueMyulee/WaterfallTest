@@ -1,16 +1,23 @@
 using UnityEngine;
 
-public class Card : MonoBehaviour
+//AUTHOR: Saturn25
+//Card parent class
+public abstract class Card : ScriptableObject
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [Header("Common Variables")]
+    //First 2 are needed for UI
+    public string cardName; 
+    public CardColour cardColor;
+    public float cooldown;
 
-    // Update is called once per frame
-    void Update()
+    public virtual void PlayCard()
     {
-        
+
     }
+}
+
+//idk.. I was think each card could be part of a subclass or smthm
+public enum CardColour
+{
+    Red, Blue, Green, None
 }

@@ -1,0 +1,26 @@
+Hello!
+
+If you go into the "TestLevel" scene, you will see I have made a system to create and play "cards" from a serialized deck.
+This won't be a full explanation, but closer to a guide of how to create your own cards. 
+
+Actually before that, I should mention that you play cards with the Q-W-E keys on a keyboard, you can see the inputs named "SkillA" - "SkillC" in the InputSystem asset.
+
+--CARDS--
+To create a card, make a scriptable object script and have it inherit the "Card" class. Yes, each card is a scriptable object. When we create scripts for abilities, we can then create multiple different cards from that same script by using different serialized values. These values are of course not limited to simply tweaking numbers. The "SingleProjectile" card I created has a variable on what Bullet it should fire. Anyways, to add functionality, override the PlayCard() method.
+
+
+--BULLETS--
+To use Bullets within a script, you must use the BulletPoolManager singleton (BulletPoolManager.instance) and call GetPool() to get a reference the desired bullet pool. Then, when you want to fire bullets, call RequestBullet() on the BulletPool to get a reference to a Bullet. Then call SetStats() and Fire() (after checking that the bullet isnt null) to complete the action.
+
+BulletType is an enum. If you want to create a new bullet, first create a new BulletType. Then create a prefab and attatch a bullet script to it. Finally, create a new gameObject under "BulletPoolManager" in the scene hierarchy and attatch a BulletPool script.
+
+BTW this definitely a little buggy, I created the scripts for firing resetting bullets in UNITY 2D, so I probably overlooked something when making it to 3D 
+
+--IN A DIFFERENT SCENE--
+To test my card and bullet system in a different scene, first create a Gameobject with a BulletPoolManager script, then add BulletPool scripts in gameobjects under it
+
+Then create a GameObject, add a UI Document with the "GameOverlay" Visual Tree asset, then add the "CardManager" script. The serialized array in that script is the player's "deck". (I'm pretty sure the script will break if you have under 4 cards in the deck)
+
+Finally, in the CardManager script, the CardManager knows when to play cards by subscribing to an event in the PlayerController singleton. Meaning if you're using a different script to controll your player, the whole thing breaks. To fix this, simply add the event and inputs to your own player controller, or make a CardManager singleton and have the PlayerController call methods directly on the CardManager.
+
+im having a stroke writing this
