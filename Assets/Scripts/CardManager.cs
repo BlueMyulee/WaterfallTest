@@ -36,7 +36,7 @@ public class CardManager : MonoBehaviour
     void Start()
     {
         //Subscribe to player singleton event 
-        PlayerController.instance.cardPlayed += TryPlayCard; 
+        PlayerScript.instance.cardPlayed += TryPlayCard; 
 
         //Take the first 3 cards of the deck and load their into the UXML elemtns
 

@@ -1,0 +1,86 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerScript : MonoBehaviour
+{
+    public static PlayerScript instance;
+    public InputActionAsset inputActions;
+    private InputAction moveAction;
+    private InputAction castA;
+    private InputAction castB;
+    private InputAction castC;
+
+    private Rigidbody rb;
+    [Space]
+    [SerializeField] private Transform cameraTarget;
+    [SerializeField] private float cameraTargetDist;
+    [Space]
+    [SerializeField] private float maxSpeed;
+    [SerializeField] private float accelTime;
+
+    public event Action<int> cardPlayed;
+    public Vector3 facing;
+
+    void Awake()
+    {
+        instance = this;
+        moveAction = inputActions.FindAction("Run");
+        castA = inputActions.FindAction("SkillA");
+        castB = inputActions.FindAction("SkillB");
+        castC = inputActions.FindAction("SkillC");
+
+        rb = GetComponent<Rigidbody>();
+        rb.maxLinearVelocity = maxSpeed;
+    }
+    void Start()
+    {
+
+
+    }
+
+    private void OnEnable()
+    {
+        castA.performed += SkillA;
+        castB.performed += SkillB;
+        castC.performed += SkillC;
+    }
+
+
+
+    private void OnDestroy()
+    {
+        castA.performed -= SkillA;
+        castB.performed -= SkillB;
+        castC.performed -= SkillC;
+    }
+
+
+
+
+    // Update is called once per frame
+    void Update()
+    {
+        Vector2 moveInput = moveAction.ReadValue<Vector2>();
+        if (moveInput == Vector2.zero) return;
+        facing = new Vector3(moveInput.x, 0f, moveInput.y);
+        Vector2 accelInput = moveInput.normalized * (maxSpeed / accelTime) * Time.deltaTime;
+        rb.linearVelocity += new Vector3(accelInput.x, 0, accelInput.y);
+        cameraTarget.localPosition = rb.linearVelocity.normalized * cameraTargetDist * (rb.linearVelocity.magnitude / maxSpeed);
+
+    }
+
+    private void SkillA(InputAction.CallbackContext context)
+    {
+        cardPlayed?.Invoke(0);
+    }
+    private void SkillB(InputAction.CallbackContext context)
+    {
+        cardPlayed?.Invoke(1);
+    }
+    private void SkillC(InputAction.CallbackContext context)
+    {
+        cardPlayed?.Invoke(2);
+    }
+
+}

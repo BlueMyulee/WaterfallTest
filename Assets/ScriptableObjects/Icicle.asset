@@ -17,4 +17,4 @@ MonoBehaviour:
   cooldown: 2
   bulletType: 1
   damage: 3
-  projectileSpeed: 15
+  projectileSpeed: 25

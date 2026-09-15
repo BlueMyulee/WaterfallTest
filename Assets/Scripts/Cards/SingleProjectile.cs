@@ -17,7 +17,8 @@ public class SingleProjectile : Card
         BulletPool pool = BulletPoollManager.instance.GetPool(bulletType); //Get Bullet Pool
         Bullet bul = pool.RequestBullet(); //Get Bullet
         if (bul == null) return; //Verify Bullet
+        bul.transform.right = PlayerScript.instance.facing;
         bul.SetStats(damage, projectileSpeed); // Set Bullet Values
-        bul.Fire(PlayerController.instance.transform.position, Vector3.right * PlayerController.instance.GetFacing()); //Fire Bullet from player
+        bul.Fire(PlayerScript.instance.transform.position, PlayerScript.instance.facing); //Fire Bullet from player
     }
 }
