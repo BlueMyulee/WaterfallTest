@@ -7,9 +7,9 @@ using UnityEngine;
 public class SingleProjectile : Card
 {
     [Header("Projectile Stats")]
-    [SerializeField] private BulletType bulletType;
-    [SerializeField] private float damage = 5;
-    [SerializeField] private float projectileSpeed = 11;
+    [SerializeField] private protected BulletType bulletType;
+    [SerializeField] private protected float damage = 5;
+    [SerializeField] private protected float projectileSpeed = 11;
     
     //PlayCard() override
     public override void PlayCard()

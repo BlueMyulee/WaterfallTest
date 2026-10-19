@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Icicle : Bullet
@@ -7,9 +6,9 @@ public class Icicle : Bullet
     public override void Fire(Vector3 startPos, Vector3 direction)
     {
         transform.position = startPos;
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        float angle = Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg;
 
-        transform.Rotate(0f, 0f, angle + 90f);
+        transform.LookAt(transform.position + direction);
         StartCoroutine(travel(direction.normalized));
     }
 
