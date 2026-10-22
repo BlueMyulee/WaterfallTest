@@ -2,5 +2,5 @@ using UnityEngine;
 
 public enum BulletType
 {
-    Fireball, Icicle
+    Fireball, Icicle, ShockOrb
 }

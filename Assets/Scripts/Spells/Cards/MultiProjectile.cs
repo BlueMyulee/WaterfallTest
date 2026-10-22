@@ -42,7 +42,6 @@ public class MultiProjectile : SingleProjectile
         {
             Bullet bul = pool.RequestBullet(); //Get Bullet
             if (bul == null) return; //Verify Bullet
-            bul.transform.right = PlayerScript.instance.facing;
             bul.SetStats(damage, projectileSpeed); // Set Bullet Values
             bul.Fire(PlayerScript.instance.transform.position, Vector3.Slerp(spreadBound1, spreadBound2, (i + 0.5f)/bulCount)); 
         }

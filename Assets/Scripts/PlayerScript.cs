@@ -31,7 +31,7 @@ public class PlayerScript : MonoBehaviour
         castC = inputActions.FindAction("SkillC");
 
         rb = GetComponent<Rigidbody>();
-        rb.maxLinearVelocity = maxSpeed;
+        //rb.maxLinearVelocity = maxSpeed;
     }
     void Start()
     {
@@ -62,11 +62,17 @@ public class PlayerScript : MonoBehaviour
     void Update()
     {
         Vector2 moveInput = moveAction.ReadValue<Vector2>();
-        if (moveInput == Vector2.zero) return;
-        facing = new Vector3(moveInput.x, 0f, moveInput.y);
+        if (moveInput != Vector2.zero)
+        {
+            facing = new Vector3(moveInput.x, 0f, moveInput.y);
+        }
         Vector2 accelInput = moveInput.normalized * (maxSpeed / accelTime) * Time.deltaTime;
         rb.linearVelocity += new Vector3(accelInput.x, 0, accelInput.y);
-        cameraTarget.localPosition = rb.linearVelocity.normalized * cameraTargetDist * (rb.linearVelocity.magnitude / maxSpeed);
+        if (rb.linearVelocity.magnitude > maxSpeed) rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
+        
+
+        Vector3 newCamPos = rb.linearVelocity.normalized * cameraTargetDist * (rb.linearVelocity.magnitude / maxSpeed);
+        cameraTarget.localPosition = newCamPos;
 
     }
 
