@@ -13,6 +13,7 @@ public class CardManager : MonoBehaviour
     private UIDocument cardVisuals; //UIDocument with the cards
     private CardElement cardA, cardB, cardC; //all 3 Card UXML Elemnts in the UI Document
     private Card savedCardA, savedCardB, savedCardC; //the actual 3 card scripts (functionally)
+
     void Awake()
     {
         cardVisuals = GetComponent<UIDocument>();
@@ -64,21 +65,27 @@ public class CardManager : MonoBehaviour
             case 0:
                 {
                     if (!cardA.ready) return;
+                    if (PlayerScript.instance.duplicating) StartCoroutine(DuplicateCard(savedCardA));
                     savedCardA.PlayCard();
+                    
                     StartCoroutine(CooldownA(savedCardA.cooldown));
                     break;
                 }
             case 1:
                 {
                     if (!cardB.ready) return;
+                    if (PlayerScript.instance.duplicating) StartCoroutine(DuplicateCard(savedCardB));
                     savedCardB.PlayCard();
+                    
                     StartCoroutine(CooldownB(savedCardB.cooldown));
                     break;
                 }
             case 2:
                 {
                     if (!cardC.ready) return;
+                    if (PlayerScript.instance.duplicating) StartCoroutine(DuplicateCard(savedCardC));
                     savedCardC.PlayCard();
+                    
                     StartCoroutine(CooldownC(savedCardC.cooldown));
                     break;
                 }
@@ -119,5 +126,12 @@ public class CardManager : MonoBehaviour
         cardC.cardName = savedCardC.cardName;
         cardC.cardType = savedCardC.cardColor;
         cardC.ready = true;
+    }
+
+    private IEnumerator DuplicateCard(Card duplicatedCard)
+    {
+        PlayerScript.instance.duplicating = false;
+        yield return new WaitForSeconds(duplicatedCard.duplicateDelay);
+        duplicatedCard.PlayCard();
     }
 }

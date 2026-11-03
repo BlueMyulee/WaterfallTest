@@ -21,6 +21,7 @@ public class PlayerScript : MonoBehaviour
 
     public event Action<int> cardPlayed;
     public Vector3 facing;
+    public bool duplicating;
 
     void Awake()
     {
@@ -32,11 +33,6 @@ public class PlayerScript : MonoBehaviour
 
         rb = GetComponent<Rigidbody>();
         //rb.maxLinearVelocity = maxSpeed;
-    }
-    void Start()
-    {
-
-
     }
 
     private void OnEnable()
@@ -89,4 +85,9 @@ public class PlayerScript : MonoBehaviour
         cardPlayed?.Invoke(2);
     }
 
+}
+
+public enum PlayerVoid
+{
+    Duplicate
 }

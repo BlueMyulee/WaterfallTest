@@ -10,6 +10,7 @@ public abstract class Card : ScriptableObject
     public CardColour cardColor;
     public float cooldown;
 
+    public float duplicateDelay;
     public virtual void PlayCard()
     {
 

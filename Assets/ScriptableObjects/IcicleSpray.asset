@@ -15,6 +15,7 @@ MonoBehaviour:
   cardName: IcicleSpray
   cardColor: 1
   cooldown: 1.4
+  duplicateDelay: 0.3
   bulletType: 1
   damage: 5
   projectileSpeed: 20
