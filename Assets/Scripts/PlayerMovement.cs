@@ -4,6 +4,11 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
+    [Header("Input")]
+    [SerializeField] private InputActionReference move;
+    [SerializeField] private InputActionReference jump;
+    [SerializeField] private InputActionReference dash;
+
     [Header("Movement")]
     [SerializeField] private Transform cameraTransform;
     [SerializeField, Min(0f)] private float moveSpeed = 6f;
@@ -29,159 +34,82 @@ public class PlayerMovement : MonoBehaviour
 
     private CharacterController controller;
 
-    private InputAction moveAction;
-    private InputAction jumpAction;
-    private InputAction dashAction;
-
     private float fallSpeed;
     private float dashTimer;
     private float cooldown;
-
     private Vector3 dashDirection;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
-
-        if (cameraTransform == null && Camera.main != null)
-            cameraTransform = Camera.main.transform;
-
-        moveAction = new InputAction("Move", InputActionType.Value);
-
-        moveAction.AddCompositeBinding("2DVector")
-            .With("Up", "<Keyboard>/w")
-            .With("Down", "<Keyboard>/s")
-            .With("Left", "<Keyboard>/a")
-            .With("Right", "<Keyboard>/d");
-
-        moveAction.AddBinding("<Gamepad>/leftStick");
-
-        jumpAction = new InputAction("Jump", InputActionType.Button);
-
-        jumpAction.AddBinding("<Keyboard>/space");
-        jumpAction.AddBinding("<Gamepad>/buttonSouth");
-
-        dashAction = new InputAction("Dash", InputActionType.Button);
-
-        dashAction.AddBinding("<Keyboard>/leftShift");
-        dashAction.AddBinding("<Gamepad>/buttonEast");
     }
 
     private void OnEnable()
     {
-        moveAction.Enable();
-        jumpAction.Enable();
-        dashAction.Enable();
+        move.action.Enable();
+        jump.action.Enable();
+        dash.action.Enable();
     }
 
     private void OnDisable()
     {
-        moveAction.Disable();
-        jumpAction.Disable();
-        dashAction.Disable();
-
-        fallSpeed = 0f;
-        dashTimer = 0f;
-        cooldown = 0f;
-        IsGrounded = false;
-    }
-
-    private void OnDestroy()
-    {
-        moveAction?.Dispose();
-        jumpAction?.Dispose();
-        dashAction?.Dispose();
+        move.action.Disable();
+        jump.action.Disable();
+        dash.action.Disable();
     }
 
     private void Update()
     {
-        if (!controller.enabled)
-            return;
-
         float deltaTime = Time.deltaTime;
-
-        if (deltaTime <= 0f)
-            return;
 
         cooldown = Mathf.Max(0f, cooldown - deltaTime);
 
         CheckGround();
 
-        if (IsGrounded && fallSpeed < 0f)
+        if (IsGrounded)
             fallSpeed = -2f;
 
-        Vector2 input = Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);
-
+        Vector2 input = Vector2.ClampMagnitude(move.action.ReadValue<Vector2>(), 1f);
         Vector3 moveDirection = GetDirection(input);
 
-        if (jumpAction.WasPressedThisFrame() && IsGrounded)
-        {
+        if (jump.action.WasPressedThisFrame() && IsGrounded)
             fallSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
 
-            IsGrounded = false;
-        }
-
-        if (dashAction.WasPressedThisFrame()
-            && !IsDashing
-            && cooldown <= 0f
-            && (IsGrounded || allowAirDash))
+        if (dash.action.WasPressedThisFrame() && !IsDashing && cooldown <= 0f && (IsGrounded || allowAirDash))
         {
-            dashDirection = GetDirection(Vector2.up).normalized;
-
-            if (moveDirection.sqrMagnitude > 0.001f)
-                dashDirection = moveDirection.normalized;
+            dashDirection = moveDirection.sqrMagnitude > 0.001f? moveDirection.normalized: GetDirection(Vector2.up).normalized;
 
             dashTimer = dashDuration;
-
             cooldown = dashDuration + dashCooldown;
         }
 
+        // Split the frame so a dash that ends mid-frame doesn't overshoot.
         float dashStep = Mathf.Min(dashTimer, deltaTime);
         float normalStep = deltaTime - dashStep;
+        dashTimer -= dashStep;
+
+        fallSpeed = Mathf.Max(fallSpeed - gravity * deltaTime, -terminalFallSpeed);
 
         Vector3 displacement =
             dashDirection * dashSpeed * dashStep
-            + moveDirection * moveSpeed * normalStep;
-
-        dashTimer = Mathf.Max(0f, dashTimer - deltaTime);
-
-        fallSpeed = Mathf.Max(
-            fallSpeed - gravity * deltaTime,
-            -terminalFallSpeed);
-
-        displacement += Vector3.up * fallSpeed * deltaTime;
+            + moveDirection * moveSpeed * normalStep
+            + Vector3.up * fallSpeed * deltaTime;
 
         CollisionFlags collisions = controller.Move(displacement);
 
-        if ((collisions & CollisionFlags.Above) != 0
-            && fallSpeed > 0f)
-        {
-            fallSpeed = 0f;
-        }
-
-        CheckGround();
-
-        if (IsGrounded && fallSpeed < 0f)
-            fallSpeed = -2f;
+        if ((collisions & CollisionFlags.Above) != 0 && fallSpeed > 0f) {fallSpeed = 0f;}
     }
 
-    // Keep camera-relative movement flat, including with a top-down camera.
+    // Keeps camera-relative movement flat
     private Vector3 GetDirection(Vector2 input)
     {
-        Transform reference = transform;
+        Vector3 forward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up);
 
-        if (cameraTransform != null)
-            reference = cameraTransform;
-
-        Vector3 forward = Vector3.ProjectOnPlane(reference.forward, Vector3.up);
-
+        // Top-down camera looks straight down, so use its up axis instead.
         if (forward.sqrMagnitude < 0.001f)
-        {
-            forward = Vector3.ProjectOnPlane(reference.up, Vector3.up);
-        }
+            forward = Vector3.ProjectOnPlane(cameraTransform.up, Vector3.up);
 
         forward.Normalize();
-
         Vector3 right = Vector3.Cross(Vector3.up, forward);
 
         return forward * input.y + right * input.x;
@@ -191,30 +119,11 @@ public class PlayerMovement : MonoBehaviour
     {
         Bounds bounds = controller.bounds;
 
-        Vector3 origin = new Vector3(
-            bounds.center.x,
-            bounds.min.y + rayStartHeight,
-            bounds.center.z);
-
+        Vector3 origin = new Vector3(bounds.center.x, bounds.min.y + rayStartHeight, bounds.center.z);
         float rayLength = rayStartHeight + groundCheckDistance;
 
-        bool hitGround = Physics.Raycast(
-            origin,
-            Vector3.down,
-            out RaycastHit hit,
-            rayLength,
-            groundMask,
-            QueryTriggerInteraction.Ignore);
-
-        IsGrounded =
-            fallSpeed <= 0f
-            && hitGround
-            && Vector3.Angle(hit.normal, Vector3.up)
-                <= controller.slopeLimit;
-
-        Debug.DrawRay(
-            origin,
-            Vector3.down * rayLength,
-            IsGrounded ? Color.green : Color.red);
+        bool hitGround = Physics.Raycast(origin, Vector3.down, out RaycastHit hit, rayLength,
+            groundMask, QueryTriggerInteraction.Ignore);
+        IsGrounded = fallSpeed <= 0f && hitGround && Vector3.Angle(hit.normal, Vector3.up) <= controller.slopeLimit;
     }
 }

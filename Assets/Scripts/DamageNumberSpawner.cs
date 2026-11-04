@@ -1,5 +1,3 @@
-// This part is also contains AI assisted code
-
 using UnityEngine;
 
 [RequireComponent(typeof(Health))]
