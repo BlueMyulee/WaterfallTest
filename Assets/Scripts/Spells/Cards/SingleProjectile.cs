@@ -14,6 +14,7 @@ public class SingleProjectile : Card
     //PlayCard() override
     public override void PlayCard()
     {
+        base.PlayCard();
         BulletPool pool = BulletPoollManager.instance.GetPool(bulletType); //Get Bullet Pool
         Bullet bul = pool.RequestBullet(); //Get Bullet
         if (bul == null) return; //Verify Bullet

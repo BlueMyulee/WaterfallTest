@@ -132,6 +132,6 @@ public class CardManager : MonoBehaviour
     {
         PlayerScript.instance.duplicating = false;
         yield return new WaitForSeconds(duplicatedCard.duplicateDelay);
-        duplicatedCard.PlayCard();
+        duplicatedCard.PlayDuplicated();
     }
 }

@@ -11,9 +11,18 @@ public abstract class Card : ScriptableObject
     public float cooldown;
 
     public float duplicateDelay;
+
+    public float channelTime;
+
+
     public virtual void PlayCard()
     {
+        PlayerScript.instance.ChannelLock(channelTime);
+    }
 
+    public virtual void PlayDuplicated()
+    {
+        PlayCard();
     }
 }
 

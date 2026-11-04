@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,6 +16,7 @@ public class PlayerScript : MonoBehaviour
     [Space]
     [SerializeField] private Transform cameraTarget;
     [SerializeField] private float cameraTargetDist;
+    [SerializeField] private float cameraMoveSpeed;
     [Space]
     [SerializeField] private float maxSpeed;
     [SerializeField] private float accelTime;
@@ -22,6 +24,9 @@ public class PlayerScript : MonoBehaviour
     public event Action<int> cardPlayed;
     public Vector3 facing;
     public bool duplicating;
+
+    public bool locked;
+    private float initialDamp;
 
     void Awake()
     {
@@ -32,6 +37,7 @@ public class PlayerScript : MonoBehaviour
         castC = inputActions.FindAction("SkillC");
 
         rb = GetComponent<Rigidbody>();
+        initialDamp = rb.linearDamping;
         //rb.maxLinearVelocity = maxSpeed;
     }
 
@@ -57,19 +63,23 @@ public class PlayerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+
+        if (locked) return;
         Vector2 moveInput = moveAction.ReadValue<Vector2>();
+        Vector3 newCamPos = Vector3.zero;
         if (moveInput != Vector2.zero)
         {
             facing = new Vector3(moveInput.x, 0f, moveInput.y);
+            newCamPos = facing.normalized * cameraTargetDist;
         }
         Vector2 accelInput = moveInput.normalized * (maxSpeed / accelTime) * Time.deltaTime;
         rb.linearVelocity += new Vector3(accelInput.x, 0, accelInput.y);
         if (rb.linearVelocity.magnitude > maxSpeed) rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
-        
 
-        Vector3 newCamPos = rb.linearVelocity.normalized * cameraTargetDist * (rb.linearVelocity.magnitude / maxSpeed);
-        cameraTarget.localPosition = newCamPos;
-
+        //cameraTarget.localPosition = Vector3.MoveTowards(cameraTarget.localPosition, newCamPos, cameraMoveSpeed * Time.deltaTime);
+        Vector3 velocityRef = Vector3.zero;
+        cameraTarget.localPosition = Vector3.SmoothDamp(cameraTarget.localPosition, newCamPos, ref velocityRef, 0.04f, cameraMoveSpeed);
     }
 
     private void SkillA(InputAction.CallbackContext context)
@@ -85,7 +95,21 @@ public class PlayerScript : MonoBehaviour
         cardPlayed?.Invoke(2);
     }
 
+    public void ChannelLock(float channelTime)
+    {
+        StartCoroutine(LockSelf(channelTime));
+    }
+
+    IEnumerator LockSelf(float lockTime)
+    {
+        rb.linearDamping = 15;
+        locked = true;
+        yield return new WaitForSeconds(lockTime);
+        locked = false;
+        rb.linearDamping = initialDamp;
+    }
 }
+
 
 public enum PlayerVoid
 {

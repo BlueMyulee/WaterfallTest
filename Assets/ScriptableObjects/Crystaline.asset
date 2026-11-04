@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a772b852e766b204b8eb678990f6d164, type: 3}
-  m_Name: TestBall
+  m_Name: Crystaline
   m_EditorClassIdentifier: Assembly-CSharp::SpawnObject
-  cardName: TestBall
+  cardName: Crystaline Eruption
   cardColor: 0
-  cooldown: 0
-  duplicateDelay: 0
-  objectPrefab: {fileID: 6714408150487742931, guid: bb65ccdb853ba824a9c1475ae95a2161, type: 3}
-  spawnOffset: {x: 0, y: 0, z: 1}
+  cooldown: 3
+  duplicateDelay: 0.5
+  channelTime: 0.5
+  objectPrefab: {fileID: 4261807205692977476, guid: 72f7f7648e00ffb4d9472c6b5b7edfe2, type: 3}
+  spawnOffset: {x: 0, y: 0, z: 3}

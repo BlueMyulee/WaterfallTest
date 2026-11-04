@@ -16,6 +16,7 @@ MonoBehaviour:
   cardColor: 2
   cooldown: 2
   duplicateDelay: 0.3
+  channelTime: 0.2
   bulletType: 2
   damage: 6
   projectileSpeed: 11
