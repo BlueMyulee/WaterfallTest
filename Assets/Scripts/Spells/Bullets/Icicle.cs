@@ -6,7 +6,7 @@ public class Icicle : Bullet
     public override void Fire(Vector3 startPos, Vector3 direction)
     {
         transform.position = startPos;
-        transform.LookAt(transform.position + direction);
+        transform.forward = direction;
         StartCoroutine(travel(direction.normalized));
     }
 

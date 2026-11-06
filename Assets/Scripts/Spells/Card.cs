@@ -1,3 +1,5 @@
+
+using System.Collections;
 using UnityEngine;
 
 //AUTHOR: Saturn25
@@ -17,13 +19,15 @@ public abstract class Card : ScriptableObject
 
     public virtual void PlayCard()
     {
-        PlayerScript.instance.ChannelLock(channelTime);
+
     }
 
-    public virtual void PlayDuplicated()
+    public virtual void DuplicatedEffect()
     {
         PlayCard();
     }
+
+
 }
 
 //idk.. I was think each card could be part of a subclass or smthm

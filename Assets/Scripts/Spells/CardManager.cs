@@ -65,27 +65,46 @@ public class CardManager : MonoBehaviour
             case 0:
                 {
                     if (!cardA.ready) return;
-                    if (PlayerScript.instance.duplicating) StartCoroutine(DuplicateCard(savedCardA));
-                    savedCardA.PlayCard();
-                    
+
+                    float channelTime = savedCardA.channelTime;
+                    if (PlayerScript.instance.duplicating && channelTime > 0) channelTime += savedCardA.duplicateDelay;
+                    PlayerScript.instance.ChannelLock(channelTime);
+
+                    if (PlayerScript.instance.duplicating) { StartCoroutine(DuplicateCard(savedCardA)); }
+                    if (savedCardA.channelTime > 0) StartCoroutine(DelayPlayA());
+                    else savedCardA.PlayCard();
+
                     StartCoroutine(CooldownA(savedCardA.cooldown));
                     break;
                 }
             case 1:
                 {
                     if (!cardB.ready) return;
+
+                    float channelTime = savedCardB.channelTime;
+                    if (PlayerScript.instance.duplicating && channelTime > 0) channelTime += savedCardB.duplicateDelay;
+                    PlayerScript.instance.ChannelLock(channelTime);
+
                     if (PlayerScript.instance.duplicating) StartCoroutine(DuplicateCard(savedCardB));
-                    savedCardB.PlayCard();
-                    
+                    if (savedCardB.channelTime > 0) StartCoroutine(DelayPlayB());
+                    else savedCardB.PlayCard();
+
                     StartCoroutine(CooldownB(savedCardB.cooldown));
                     break;
                 }
             case 2:
                 {
                     if (!cardC.ready) return;
+
+                    float channelTime = savedCardC.channelTime;
+                    if (PlayerScript.instance.duplicating && channelTime > 0) channelTime += savedCardC.duplicateDelay;
+                    PlayerScript.instance.ChannelLock(channelTime);
+
+
                     if (PlayerScript.instance.duplicating) StartCoroutine(DuplicateCard(savedCardC));
-                    savedCardC.PlayCard();
-                    
+                    if (savedCardC.channelTime > 0) StartCoroutine(DelayPlayC());
+                    else savedCardC.PlayCard();
+
                     StartCoroutine(CooldownC(savedCardC.cooldown));
                     break;
                 }
@@ -128,10 +147,28 @@ public class CardManager : MonoBehaviour
         cardC.ready = true;
     }
 
+    private IEnumerator DelayPlayA()
+    {
+        yield return new WaitForSeconds(savedCardA.channelTime);
+        savedCardA.PlayCard();
+    }
+
+    private IEnumerator DelayPlayB()
+    {
+        yield return new WaitForSeconds(savedCardB.channelTime);
+        savedCardB.PlayCard();
+    }
+
+    private IEnumerator DelayPlayC()
+    {
+        yield return new WaitForSeconds(savedCardC.channelTime);
+        savedCardC.PlayCard();
+    }
+
     private IEnumerator DuplicateCard(Card duplicatedCard)
     {
         PlayerScript.instance.duplicating = false;
-        yield return new WaitForSeconds(duplicatedCard.duplicateDelay);
-        duplicatedCard.PlayDuplicated();
+        yield return new WaitForSeconds(duplicatedCard.channelTime + duplicatedCard.duplicateDelay);
+        duplicatedCard.DuplicatedEffect();
     }
 }
