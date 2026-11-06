@@ -1,0 +1,37 @@
+using System.Collections;
+using UnityEngine;
+
+public class Emerge : MonoBehaviour
+{
+    [SerializeField] private Vector3 targetPosition;
+    private Vector3 initialtPosition;
+
+
+
+    [SerializeField] private float emergeTime;
+
+
+    private void Awake()
+    {
+        initialtPosition = transform.localPosition;
+    }
+
+    private void Start()
+    {
+        StartCoroutine(LerpTransform());
+    }
+
+    IEnumerator LerpTransform()
+    {
+        float a = 0f;
+        float aDelta = 1 / emergeTime; 
+        while (a < 1)
+        {
+            a += aDelta * Time.deltaTime;
+            transform.localPosition = Vector3.Lerp(initialtPosition, targetPosition, Mathf.Sin(a * Mathf.PI/2));
+            yield return new WaitForEndOfFrame();
+        }
+        
+        
+    }
+}
