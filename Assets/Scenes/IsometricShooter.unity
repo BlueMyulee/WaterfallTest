@@ -323,18 +323,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0db2ec502ba6c14b8a07a066d11b209, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  healthByTag:
-  - tag: Player
-    maxHealth: 100
-  - tag: Enemy1
-    maxHealth: 50
-  - tag: Enemy2
-    maxHealth: 100
-  - tag: Enemy3
-    maxHealth: 200
-  defaultMaxHealth: 100
-  destroyOnDeath: 1
-  destroyDelay: 0
+  maxHealth: 100
+  currentHealth: 100
 --- !u!43 &286006536
 Mesh:
   m_ObjectHideFlags: 0
@@ -1649,7 +1639,6 @@ GameObject:
   - component: {fileID: 1327238174}
   - component: {fileID: 1327238173}
   - component: {fileID: 1327238176}
-  - component: {fileID: 1327238175}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1799,24 +1788,6 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 116
   m_CollisionDetection: 0
---- !u!114 &1327238175
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1327238168}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e2b16fc8fe29e014d82ee87449ac3aae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Damage
-  baseDamageOptions: 0a0000001900000032000000
-  selectedIndex: 0
-  randomizeBaseDamage: 0
-  critChance: 0.2
-  minCritRoll: 1
-  maxCritRoll: 5
 --- !u!114 &1327238176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1829,18 +1800,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0db2ec502ba6c14b8a07a066d11b209, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  healthByTag:
-  - tag: Player
-    maxHealth: 100
-  - tag: Enemy1
-    maxHealth: 50
-  - tag: Enemy2
-    maxHealth: 100
-  - tag: Enemy3
-    maxHealth: 200
-  defaultMaxHealth: 100
-  destroyOnDeath: 1
-  destroyDelay: 0
+  maxHealth: 100
+  currentHealth: 100
 --- !u!1 &1956103688
 GameObject:
   m_ObjectHideFlags: 0
