@@ -7,27 +7,27 @@ public class SpawnObject : Card
     [SerializeField] private Vector3 spawnOffset;
 
     [SerializeField] private float delay;
+
+    private Vector3 pPos, pFace;
     public override void PlayCard()
     {
-        base.PlayCard();
-        Vector3 playerPosition = PlayerScript.instance.transform.position;
-        float angle = Vector3.Angle(Vector3.forward, PlayerScript.instance.facing);
-        if (PlayerScript.instance.facing.x < 0) angle = -angle;
+        pPos = PlayerScript.instance.transform.position;
+        pFace = PlayerScript.instance.facing;
+        float angle = Vector3.Angle(Vector3.forward, pFace);
+        if (pFace.x < 0) angle = -angle;
         Debug.Log(angle);
-        GameObject newObj = Instantiate(objectPrefab, playerPosition + spawnOffset, Quaternion.identity);
-        newObj.transform.RotateAround(playerPosition, Vector3.up, angle);
-        newObj.transform.LookAt(newObj.transform.position + (newObj.transform.position - playerPosition));
+        GameObject newObj = Instantiate(objectPrefab, pPos + spawnOffset, Quaternion.identity);
+        newObj.transform.RotateAround(pPos, Vector3.up, angle);
+        newObj.transform.LookAt(newObj.transform.position + (newObj.transform.position - pFace));
     }
 
-    public override void PlayDuplicated()
+    public override void DuplicatedEffect()
     {
-        base.PlayCard();
-        Vector3 playerPosition = PlayerScript.instance.transform.position;
-        float angle = Vector3.Angle(Vector3.forward, PlayerScript.instance.facing);
-        if (PlayerScript.instance.facing.x < 0) angle = -angle + 180f;
-        Debug.Log(angle);
-        GameObject newObj = Instantiate(objectPrefab, playerPosition + spawnOffset, Quaternion.identity);
-        newObj.transform.RotateAround(playerPosition, Vector3.up, angle);
-        newObj.transform.LookAt(newObj.transform.position + (newObj.transform.position - playerPosition));
+        float angle = Vector3.Angle(Vector3.forward, pFace);
+        if (pFace.x < 0) angle = -angle;
+        angle += 180;
+        GameObject newObj = Instantiate(objectPrefab, pPos + spawnOffset, Quaternion.identity);
+        newObj.transform.RotateAround(pPos, Vector3.up, angle);
+        newObj.transform.LookAt(newObj.transform.position + (newObj.transform.position - pPos));
     }
 }
