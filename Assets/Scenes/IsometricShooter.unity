@@ -515,7 +515,6 @@ GameObject:
   - component: {fileID: 418995939}
   - component: {fileID: 418995938}
   - component: {fileID: 418995941}
-  - component: {fileID: 418995942}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -590,13 +589,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 418995937}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6830127, y: -0.18301266, z: 0.18301266, w: 0.6830127}
-  m_LocalPosition: {x: 0, y: 13, z: 0}
+  m_LocalRotation: {x: 0.48296294, y: -0.22414385, z: 0.1294095, w: 0.8365163}
+  m_LocalPosition: {x: 3.89, y: 14, z: -7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1956103689}
-  m_LocalEulerAnglesHint: {x: 90, y: -30, z: 0}
+  m_LocalEulerAnglesHint: {x: 60, y: -30, z: 0}
 --- !u!114 &418995941
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -736,34 +735,6 @@ MonoBehaviour:
       enableFptlForForwardOpaque: 0
       enableBigTilePrepass: 0
       isFptlEnabled: 0
---- !u!114 &418995942
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 418995937}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9da22155fbb4654088f3be30e417774, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerCam
-  zoom: {fileID: 5564820053549698284, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
-  Player: {fileID: 1327238172}
-  offset: {x: 0, y: 0, z: 0}
-  Angle: 30
-  CamRot: 45
-  CamDist: 15
-  FOV: 35
-  smoothTime: 0.25
-  useLookAhead: 1
-  lookAheadDistance: 1.5
-  lookAheadFullSpeed: 5
-  lookAheadSmoothTime: 0.4
-  enableZoom: 1
-  zoomSpeed: 2
-  minZoom: 8
-  maxZoom: 22
 --- !u!1 &584320043
 GameObject:
   m_ObjectHideFlags: 0

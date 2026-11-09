@@ -1,0 +1,39 @@
+using System.Collections;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class AOEBurst : MonoBehaviour
+{
+    [SerializeField] private float lifetime;
+    [SerializeField] private float damage;
+
+    private void Start()
+    {
+        StartCoroutine(countdownLife());
+    }
+
+    private protected virtual void OnTriggerEnter(Collider other)
+    {
+        Health enemyHealth = GetComponent<Health>();
+        if (enemyHealth == null) return;
+        AdditionalEffects(enemyHealth);
+        enemyHealth.TakeDamage(damage);
+
+    }
+
+    private protected virtual void AdditionalEffects(Health enemyHealth)
+    {
+
+    }
+    private protected virtual void DespawnEffects()
+    {
+
+    }
+
+    private IEnumerator countdownLife()
+    {
+        yield return new WaitForSeconds(lifetime);
+        DespawnEffects();
+        Destroy(gameObject);
+    }
+}
