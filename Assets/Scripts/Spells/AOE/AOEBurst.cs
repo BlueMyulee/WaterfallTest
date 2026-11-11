@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class AOEBurst : MonoBehaviour
 {
-    [SerializeField] private float lifetime;
+    [SerializeField] private protected float lifetime;
     [SerializeField] private float damage;
 
     private void Start()
