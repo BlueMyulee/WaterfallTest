@@ -227,8 +227,8 @@ MonoBehaviour:
   damage: 5
   particles: {fileID: 1170342807023959217}
   despawnWarningTime: 1.5
-  shakeAmplitude: 0.012
-  shakeFrequency: 37
+  shakeAmplitude: 0.014
+  shakeFrequency: 40
 --- !u!1 &4261807205692977476
 GameObject:
   m_ObjectHideFlags: 0

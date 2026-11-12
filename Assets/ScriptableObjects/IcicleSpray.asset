@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MultiProjectile
   cardName: IcicleSpray
   cardColor: 1
-  cooldown: 1.4
+  cooldown: 2
   duplicateDelay: 0.3
   channelTime: 0
   bulletType: 1
   damage: 5
-  projectileSpeed: 25
+  projectileSpeed: 30
   spread: 0
   minCount: 4
   maxCount: 5

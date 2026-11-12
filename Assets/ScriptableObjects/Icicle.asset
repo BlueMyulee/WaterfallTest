@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SingleProjectile
   cardName: Icicle
   cardColor: 1
-  cooldown: 2
+  cooldown: 1
   duplicateDelay: 0.3
   channelTime: 0
   bulletType: 1
