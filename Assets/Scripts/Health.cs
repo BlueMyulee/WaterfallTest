@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class Health : MonoBehaviour
@@ -10,10 +11,15 @@ public class Health : MonoBehaviour
         currentHealth = maxHealth;
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, GameObject damageSource = null)
     {
-        if (currentHealth <= 0)
-            return;
+        if (currentHealth <= 0 || damage <= 0) {return;}
+
+        // Player wont take dmg from its own spells
+        if (CompareTag("Player") && damageSource != null)
+        {
+            if (damageSource.CompareTag("Player")) {return;}
+        }
 
         currentHealth = Mathf.Max(currentHealth - damage, 0);
 
