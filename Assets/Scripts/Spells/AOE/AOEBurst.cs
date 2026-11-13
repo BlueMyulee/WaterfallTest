@@ -7,7 +7,7 @@ public class AOEBurst : MonoBehaviour
     [SerializeField] private protected float lifetime;
     [SerializeField] private float damage;
 
-    private void Start()
+    private void OnEnable()
     {
         StartCoroutine(countdownLife());
     }

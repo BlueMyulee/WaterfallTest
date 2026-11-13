@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class RadiusCalc : MonoBehaviour
@@ -5,7 +6,13 @@ public class RadiusCalc : MonoBehaviour
     public float goalPosition = 100;
     public GameObject mr_1;
     public GameObject mr_2;
-    public float timeTo;
+    [SerializeField] private float timeTo;
+    [SerializeField] private float linger;
+    [SerializeField] private float delay;
+    [SerializeField] private GameObject toActivate;
+    private float aDelta;
+    private float a;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private static readonly int MainThickness = Shader.PropertyToID("MainThickness");
     private static readonly int InnerThickness = Shader.PropertyToID("InnerThickness");
@@ -16,12 +23,27 @@ public class RadiusCalc : MonoBehaviour
         mr_2.GetComponent<Renderer>().material.SetFloat(InnerThickness, goalPosition);
     }
 
+    private void Start()
+    {
+        aDelta = 1 / timeTo; 
+    }
+
     // Update is called once per frame
     void Update()
     {
-        mr_2.transform.localScale = Vector3.Lerp(mr_2.transform.localScale, mr_1.transform.localScale, timeTo * Time.deltaTime);
+        a += aDelta * Time.deltaTime;
+        mr_2.transform.localScale = Vector3.Lerp(Vector3.zero, Vector3.one * 25f, a);
 
-        if (mr_2.transform.localScale.x > mr_1.transform.localScale.x - 1)
-            Destroy(gameObject);
+        if (a >= 1)
+        {
+            StartCoroutine(DelayActivate());
+        }
+    }
+
+    IEnumerator DelayActivate()
+    {
+        yield return new WaitForSeconds(delay);
+        toActivate.SetActive(true);
+        Destroy(gameObject, linger);
     }
 }
