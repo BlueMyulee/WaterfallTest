@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Health : MonoBehaviour
@@ -102,5 +103,7 @@ public class Health : MonoBehaviour
 
         if (destroyOnDeath)
             Destroy(gameObject, destroyDelay);
+
+        GameObject.FindWithTag("Scora").GetComponent<TextMeshProUGUI>().SetText($"{Convert.ToInt32(GameObject.FindWithTag("Scora").GetComponent<TextMeshProUGUI>().text) + 100}");
     }
 }

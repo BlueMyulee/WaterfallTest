@@ -17,7 +17,7 @@ public class AOEBurst : MonoBehaviour
         Health enemyHealth = GetComponent<Health>();
         if (enemyHealth == null) return;
         AdditionalEffects(enemyHealth);
-        enemyHealth.TakeDamage(damage);
+        enemyHealth.TakeDamage((int)damage);
 
     }
 
