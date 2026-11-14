@@ -3857,10 +3857,7 @@ GameObject:
   - component: {fileID: 2086118365}
   - component: {fileID: 2086118364}
   - component: {fileID: 2086118363}
-<<<<<<< HEAD
   - component: {fileID: 2086118366}
-=======
->>>>>>> 174da6e (UI)
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3920,13 +3917,8 @@ Camera:
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
   m_TargetEye: 3
-<<<<<<< HEAD
   m_HDR: 0
   m_AllowMSAA: 0
-=======
-  m_HDR: 1
-  m_AllowMSAA: 1
->>>>>>> 174da6e (UI)
   m_AllowDynamicResolution: 0
   m_ForceIntoRT: 0
   m_OcclusionCulling: 1
@@ -3947,7 +3939,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< HEAD
 --- !u!114 &2086118366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4087,8 +4078,6 @@ MonoBehaviour:
       enableFptlForForwardOpaque: 0
       enableBigTilePrepass: 0
       isFptlEnabled: 0
-=======
->>>>>>> 174da6e (UI)
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
