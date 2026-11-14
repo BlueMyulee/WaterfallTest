@@ -2,78 +2,78 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Attach to StartMenu (or another object that remains active until Start is clicked).
-/// Assign Start Button (a UI Image with a Button component), Start Menu and Gameplay Root.
-/// Gameplay is kept inactive until the player clicks Start.
+/// Attach to Mainmenu (an object that stays active until Start is clicked).
+/// Assign every gameplay system/root in Gameplay Objects, including spawners and HUD.
+/// Keep EventSystem and Mainmenu outside those roots.
 /// </summary>
 public class StartMenuController : MonoBehaviour
 {
-    [Header("References")]
+    [Header("Menu")]
     [SerializeField] private GameObject startMenu;
-    [SerializeField] private GameObject gameplayRoot;
     [SerializeField] private Button startButton;
 
-    [Header("Options")]
-    [SerializeField] private bool showStartMenuOnLaunch = true;
-    [SerializeField] private bool unlockCursorWhenInMenu = true;
-    [SerializeField] private bool lockCursorDuringGameplay = false;
+    [Header("Disable ALL of these until START")]
+    [SerializeField] private GameObject[] gameplayObjects;
 
-    private bool started;
+    [Header("Optional")]
+    [SerializeField] private Button exitButton;
+
+    private bool gameStarted;
 
     private void Awake()
     {
-        if (startMenu == null)
-            startMenu = gameObject;
+        if (startMenu == null) startMenu = gameObject;
+        Time.timeScale = 1f;
+        gameStarted = false;
 
-        if (gameplayRoot == null)
+        if (gameplayObjects != null)
         {
-            Debug.LogError("StartMenuController: Please assign Gameplay Root in the Inspector.", this);
-            enabled = false;
-            return;
+            foreach (GameObject target in gameplayObjects)
+            {
+                if (target != null && target != startMenu &&
+                    !startMenu.transform.IsChildOf(target.transform) &&
+                    !target.transform.IsChildOf(startMenu.transform))
+                {
+                    target.SetActive(false);
+                }
+            }
         }
 
-        // Prevent Gameplay from being interacted with before the Start button is clicked.
-        gameplayRoot.SetActive(false);
-        if (showStartMenuOnLaunch)
-            startMenu.SetActive(true);
-
-        if (unlockCursorWhenInMenu)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
-
-        if (startButton == null)
-        {
-            Debug.LogError("StartMenuController: Assign Start Button (Image + Button component).", this);
-            enabled = false;
-            return;
-        }
-
-        startButton.onClick.AddListener(StartGame);
+        startMenu.SetActive(true);
+        if (startButton != null) startButton.onClick.AddListener(StartGame);
+        else Debug.LogWarning("StartMenuController: Assign START Button in the Inspector.", this);
+        if (exitButton != null) exitButton.onClick.AddListener(ExitGame);
     }
 
     public void StartGame()
     {
-        if (started) return;
-        started = true;
-
-        // Restore normal game speed in case a previous menu left it paused.
+        if (gameStarted) return;
+        gameStarted = true;
         Time.timeScale = 1f;
-        gameplayRoot.SetActive(true);
-
-        Cursor.lockState = lockCursorDuringGameplay
-            ? CursorLockMode.Locked
-            : CursorLockMode.None;
-        Cursor.visible = !lockCursorDuringGameplay;
-
-        // Hide the title screen last so this script can finish switching states.
+        if (gameplayObjects != null)
+        {
+            foreach (GameObject target in gameplayObjects)
+            {
+                if (target != null && target != startMenu)
+                    target.SetActive(true);
+            }
+        }
         startMenu.SetActive(false);
+    }
+
+    public void ExitGame()
+    {
+        Time.timeScale = 1f;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     private void OnDestroy()
     {
-        if (startButton != null)
-            startButton.onClick.RemoveListener(StartGame);
+        if (startButton != null) startButton.onClick.RemoveListener(StartGame);
+        if (exitButton != null) exitButton.onClick.RemoveListener(ExitGame);
     }
 }
