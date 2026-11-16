@@ -1,8 +1,10 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
+[RequireComponent(typeof(Emerge))]
 public class CrystalineErupt : AOEBurst
 {
+    [SerializeField] private AudioClip clipSound;
     [SerializeField] private ParticleSystem particles;
     
 
@@ -15,7 +17,10 @@ public class CrystalineErupt : AOEBurst
     private float functionTime;
     //private float lerpValue;
 
-
+    private void Start()
+    {
+        //GetComponent<Emerge>().OnFinish += 
+    }
     private void Update()
     {
         timeAlive += Time.deltaTime;
@@ -31,5 +36,10 @@ public class CrystalineErupt : AOEBurst
     private protected override void DespawnEffects()
     {
         particles.Play();
+    }
+
+    private void FinishMove()
+    {
+       
     }
 }

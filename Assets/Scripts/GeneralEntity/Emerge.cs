@@ -1,25 +1,26 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
 public class Emerge : MonoBehaviour
 {
     [SerializeField] private Vector3 targetPosition;
-    private Vector3 initialtPosition;
-
-
-
+    private Vector3 initialPosition;
     [SerializeField] private float emergeTime;
+    public event Action OnFinish;
 
 
     private void Awake()
     {
-        initialtPosition = transform.localPosition;
+        initialPosition = transform.localPosition;
     }
 
     private void Start()
     {
+        
         StartCoroutine(LerpTransform());
     }
+
 
     IEnumerator LerpTransform()
     {
@@ -28,10 +29,11 @@ public class Emerge : MonoBehaviour
         while (a < 1)
         {
             a += aDelta * Time.deltaTime;
-            transform.localPosition = Vector3.Lerp(initialtPosition, targetPosition, Mathf.Sin(a * Mathf.PI/2));
+            transform.localPosition = Vector3.Lerp(initialPosition, targetPosition, Mathf.Sin(a * Mathf.PI/2));
             yield return new WaitForEndOfFrame();
         }
-        
+
+        OnFinish?.Invoke();
         
     }
 }
