@@ -68,6 +68,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "MousePos",
+                    "type": "Value",
+                    "id": "27ca29b3-dbc3-4473-9a33-13f77ef7029d",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -140,10 +149,10 @@
                 {
                     "name": "",
                     "id": "54963c4f-0e67-47f5-8e98-93a396a294cb",
-                    "path": "<Keyboard>/q",
+                    "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "SkillA",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -151,10 +160,10 @@
                 {
                     "name": "",
                     "id": "7c2d9b37-c58a-4e8d-bfac-093d8301763c",
-                    "path": "<Keyboard>/w",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "SkillB",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -162,10 +171,10 @@
                 {
                     "name": "",
                     "id": "9129060e-5a56-42c7-8b1f-5ab6c7bfb269",
-                    "path": "<Keyboard>/e",
+                    "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "SkillC",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -184,7 +193,7 @@
                 {
                     "name": "up",
                     "id": "6bd88217-4ba1-48de-8a35-5833192f5ba5",
-                    "path": "<Keyboard>/upArrow",
+                    "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -195,7 +204,7 @@
                 {
                     "name": "down",
                     "id": "5ccd7571-27d0-44c0-815a-5565b6a141b1",
-                    "path": "<Keyboard>/downArrow",
+                    "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -206,7 +215,7 @@
                 {
                     "name": "left",
                     "id": "6d474426-20c8-4d63-b2e3-a084094ae84f",
-                    "path": "<Keyboard>/leftArrow",
+                    "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -217,7 +226,7 @@
                 {
                     "name": "right",
                     "id": "8adc4829-4aa2-40d4-b895-e46c0d001017",
-                    "path": "<Keyboard>/rightArrow",
+                    "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -233,6 +242,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Zoom",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0d620b73-d2d4-43ab-94fe-7c764b921572",
+                    "path": "<Mouse>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "MousePos",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

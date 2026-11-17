@@ -3932,14 +3932,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   inputActions: {fileID: -944628639613478452, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
+  model: {fileID: 1492416155}
   cameraTarget: {fileID: 1956103689}
   cameraTargetDist: 1.2
   cameraMoveSpeed: 7
   maxSpeed: 6
   accelTime: 0.2
-  facing: {x: 0, y: 0, z: 1}
-  duplicating: 0
-  locked: 0
 --- !u!54 &1327238174
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4381,6 +4379,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1458345341}
   m_CullTransparentMesh: 1
+--- !u!1 &1492416155 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8818466578697564347, guid: 74b9c927ba4a79b4cb4e9040540d6069, type: 3}
+  m_PrefabInstance: {fileID: 84526096}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1509236753
 GameObject:
   m_ObjectHideFlags: 0

@@ -8,10 +8,11 @@ public class PlayerScript : MonoBehaviour
     public static PlayerScript instance;
     public InputActionAsset inputActions;
     private InputAction moveAction;
+    private InputAction mousePosition;
     private InputAction castA;
     private InputAction castB;
     private InputAction castC;
-
+    [SerializeField] private GameObject model;
     private Rigidbody rb;
     [Space]
     [SerializeField] private Transform cameraTarget;
@@ -22,23 +23,23 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private float accelTime;
 
     public event Action<int> cardPlayed;
-    public Vector3 facing;
-    public bool duplicating;
+    [NonSerialized] public Vector3 facing;
+    [NonSerialized] public bool duplicating;
 
-    public bool locked;
+    [NonSerialized] public bool locked;
     private float initialDamp;
 
     void Awake()
     {
         instance = this;
         moveAction = inputActions.FindAction("Run");
+        mousePosition = inputActions.FindAction("MousePos");
         castA = inputActions.FindAction("SkillA");
         castB = inputActions.FindAction("SkillB");
         castC = inputActions.FindAction("SkillC");
 
         rb = GetComponent<Rigidbody>();
         initialDamp = rb.linearDamping;
-        //rb.maxLinearVelocity = maxSpeed;
     }
 
     private void OnEnable()
@@ -70,16 +71,37 @@ public class PlayerScript : MonoBehaviour
         Vector3 newCamPos = Vector3.zero;
         if (moveInput != Vector2.zero)
         {
-            facing = new Vector3(moveInput.x, 0f, moveInput.y);
-            newCamPos = facing.normalized * cameraTargetDist;
+            Vector3 moveDir = new Vector3(moveInput.x, 0f, moveInput.y);
+            newCamPos = moveDir.normalized * cameraTargetDist;
         }
         Vector2 accelInput = moveInput.normalized * (maxSpeed / accelTime) * Time.deltaTime;
         rb.linearVelocity += new Vector3(accelInput.x, 0, accelInput.y);
         if (rb.linearVelocity.magnitude > maxSpeed) rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
 
-        //cameraTarget.localPosition = Vector3.MoveTowards(cameraTarget.localPosition, newCamPos, cameraMoveSpeed * Time.deltaTime);
         Vector3 velocityRef = Vector3.zero;
         cameraTarget.localPosition = Vector3.SmoothDamp(cameraTarget.localPosition, newCamPos, ref velocityRef, 0.04f, cameraMoveSpeed);
+
+
+        Vector3 newMousePos = mousePosition.ReadValue<Vector2>();
+        //newMousePos = new Vector3(newMousePos.x, newMousePos.y, 100f);
+        //newMousePos = Camera.main.ScreenToWorldPoint(newMousePos);
+        //Debug.DrawRay(Camera.main.transform.position, newMousePos - Camera.main.transform.position, Color.cyan);    
+        Ray mouseRay = Camera.main.ScreenPointToRay(newMousePos);
+        Vector3 normalDir = mouseRay.direction.normalized;
+        normalDir = normalDir * (1f / normalDir.y);
+        Vector3 intersectionPoint =mouseRay.origin -  (mouseRay.origin.y * normalDir);
+        Debug.DrawLine(Camera.main.transform.position, intersectionPoint, Color.hotPink);
+        Debug.DrawLine(model.transform.position, intersectionPoint, Color.cyan);
+
+        facing = intersectionPoint - transform.position;
+        model.transform.forward = new Vector3(facing.x, model.transform.position.y, facing.z);
+        facing = new Vector3(facing.x, 0f, facing.z);
+
+
+
+
+
+
     }
 
     private void SkillA(InputAction.CallbackContext context)
