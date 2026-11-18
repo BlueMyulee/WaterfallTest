@@ -124,10 +124,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7873285565526014496}
   - component: {fileID: 5960408522109014205}
-  - component: {fileID: 7342048353146856106}
   - component: {fileID: 5575469265505054089}
+  - component: {fileID: 7342048353146856106}
   - component: {fileID: 3896064103961356958}
-  - component: {fileID: 3048407037702797411}
   m_Layer: 0
   m_Name: Crystals
   m_TagString: Untagged
@@ -168,27 +167,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Emerge
   targetPosition: {x: 0, y: 0, z: 0}
   emergeTime: 0.2
---- !u!65 &7342048353146856106
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3876186967920969233}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.84, y: 1, z: 0.49}
-  m_Center: {x: 0.02, y: 0.47, z: 0.06}
 --- !u!136 &5575469265505054089
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -212,6 +190,27 @@ CapsuleCollider:
   m_Height: 2.14
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!65 &7342048353146856106
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3876186967920969233}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.84, y: 1, z: 0.49}
+  m_Center: {x: 0.02, y: 0.47, z: 0.06}
 --- !u!114 &3896064103961356958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,23 +224,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrystalineErupt
   lifetime: 5
-  damage: 5
+  damage: 500
+  clipSound: {fileID: 0}
   particles: {fileID: 1170342807023959217}
+  hurtBox: {fileID: 5575469265505054089}
   despawnWarningTime: 1.5
   shakeAmplitude: 0.014
   shakeFrequency: 40
---- !u!114 &3048407037702797411
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3876186967920969233}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 216ad5323a3e9a54099fb293696478e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CrystalDmg
 --- !u!1 &4261807205692977476
 GameObject:
   m_ObjectHideFlags: 0
@@ -5437,6 +5426,14 @@ PrefabInstance:
       propertyPath: toActivate
       value: 
       objectReference: {fileID: 3876186967920969233}
+    - target: {fileID: 8184795790986668478, guid: 1369cdaa2cb6b5743bcb9a878a4bf8fc, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8446503778147059341, guid: 1369cdaa2cb6b5743bcb9a878a4bf8fc, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

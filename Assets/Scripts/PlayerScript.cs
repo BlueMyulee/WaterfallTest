@@ -89,12 +89,12 @@ public class PlayerScript : MonoBehaviour
         Ray mouseRay = Camera.main.ScreenPointToRay(newMousePos);
         Vector3 normalDir = mouseRay.direction.normalized;
         normalDir = normalDir * (1f / normalDir.y);
-        Vector3 intersectionPoint =mouseRay.origin -  (mouseRay.origin.y * normalDir);
+        Vector3 intersectionPoint =mouseRay.origin -  ((mouseRay.origin.y - 1.9f) * normalDir);
         Debug.DrawLine(Camera.main.transform.position, intersectionPoint, Color.hotPink);
         Debug.DrawLine(model.transform.position, intersectionPoint, Color.cyan);
 
         facing = intersectionPoint - transform.position;
-        model.transform.forward = new Vector3(facing.x, model.transform.position.y, facing.z);
+        model.transform.forward = new Vector3(facing.x, model.transform.forward.y, facing.z);
         facing = new Vector3(facing.x, 0f, facing.z);
 
 

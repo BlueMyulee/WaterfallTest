@@ -14,7 +14,7 @@ public abstract class Card : ScriptableObject
 
     public float duplicateDelay;
 
-    public float channelTime;
+    public float channelTime, delayTime;
 
 
     public virtual void PlayCard()

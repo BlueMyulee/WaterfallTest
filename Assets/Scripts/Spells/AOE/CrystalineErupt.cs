@@ -6,7 +6,8 @@ public class CrystalineErupt : AOEBurst
 {
     [SerializeField] private AudioClip clipSound;
     [SerializeField] private ParticleSystem particles;
-    
+    [SerializeField] private Collider hurtBox;
+
 
     [Header("Shake Variables")]
     [SerializeField] private float despawnWarningTime;
@@ -15,11 +16,10 @@ public class CrystalineErupt : AOEBurst
 
     private float timeAlive;
     private float functionTime;
-    //private float lerpValue;
 
     private void Start()
     {
-        //GetComponent<Emerge>().OnFinish += 
+        GetComponent<Emerge>().OnFinish += FinishMove;
     }
     private void Update()
     {
@@ -40,6 +40,8 @@ public class CrystalineErupt : AOEBurst
 
     private void FinishMove()
     {
-       
+        hurtBox.enabled = false;
+        AudioManager.instance.PlaySoundEffect(clipSound);
     }
+
 }

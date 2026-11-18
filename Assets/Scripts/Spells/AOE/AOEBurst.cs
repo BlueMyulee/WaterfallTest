@@ -14,11 +14,11 @@ public class AOEBurst : MonoBehaviour
 
     private protected virtual void OnTriggerEnter(Collider other)
     {
-        Health enemyHealth = GetComponent<Health>();
+        Debug.Log("GOTCHA: " + Time.time);
+        Health enemyHealth = other.gameObject.GetComponent<Health>();
         if (enemyHealth == null) return;
         AdditionalEffects(enemyHealth);
         enemyHealth.TakeDamage((int)damage);
-
     }
 
     private protected virtual void AdditionalEffects(Health enemyHealth)

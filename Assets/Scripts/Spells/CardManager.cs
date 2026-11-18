@@ -149,19 +149,19 @@ public class CardManager : MonoBehaviour
 
     private IEnumerator DelayPlayA()
     {
-        yield return new WaitForSeconds(savedCardA.channelTime);
+        yield return new WaitForSeconds(savedCardA.delayTime);
         savedCardA.PlayCard();
     }
 
     private IEnumerator DelayPlayB()
     {
-        yield return new WaitForSeconds(savedCardB.channelTime);
+        yield return new WaitForSeconds(savedCardB.delayTime);
         savedCardB.PlayCard();
     }
 
     private IEnumerator DelayPlayC()
     {
-        yield return new WaitForSeconds(savedCardC.channelTime);
+        yield return new WaitForSeconds(savedCardC.delayTime);
         savedCardC.PlayCard();
     }
 
