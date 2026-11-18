@@ -225,7 +225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CrystalineErupt
   lifetime: 5
   damage: 500
-  clipSound: {fileID: 0}
+  clipSound: {fileID: 8300000, guid: 80d5982966610524893518cf448f7d9a, type: 3}
   particles: {fileID: 1170342807023959217}
   hurtBox: {fileID: 5575469265505054089}
   despawnWarningTime: 1.5
@@ -5410,6 +5410,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6372907947373705485, guid: 1369cdaa2cb6b5743bcb9a878a4bf8fc, type: 3}
+      propertyPath: clip
+      value: 
+      objectReference: {fileID: 8300000, guid: de074f805fd946c4e8e6bce1e8e11e03, type: 3}
     - target: {fileID: 6372907947373705485, guid: 1369cdaa2cb6b5743bcb9a878a4bf8fc, type: 3}
       propertyPath: delay
       value: 0

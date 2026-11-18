@@ -25,5 +25,6 @@ public class AudioManager : MonoBehaviour
                 return;
             }
         }
+        Debug.LogWarning("Not Enough Channels to Play Sound Effect!");
     }
 }

@@ -10,6 +10,7 @@ public class RadiusCalc : MonoBehaviour
     [SerializeField] private float linger;
     [SerializeField] private float delay;
     [SerializeField] private GameObject toActivate;
+    [SerializeField] private AudioClip clip;
     private float aDelta;
     private float a;
 
@@ -25,6 +26,7 @@ public class RadiusCalc : MonoBehaviour
 
     private void Start()
     {
+        AudioManager.instance.PlaySoundEffect(clip);
         aDelta = 1 / timeTo; 
     }
 

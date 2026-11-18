@@ -19,6 +19,7 @@ public class CrystalineErupt : AOEBurst
 
     private void Start()
     {
+        AudioManager.instance.PlaySoundEffect(clipSound);
         GetComponent<Emerge>().OnFinish += FinishMove;
     }
     private void Update()
@@ -41,7 +42,7 @@ public class CrystalineErupt : AOEBurst
     private void FinishMove()
     {
         hurtBox.enabled = false;
-        AudioManager.instance.PlaySoundEffect(clipSound);
+        
     }
 
 }
