@@ -39,7 +39,7 @@ public class EnemySpawner : MonoBehaviour
 
         Vector2 randomPosition = Random.insideUnitCircle * spawnRadius;
 
-        Vector3 spawnPosition = transform.position + new Vector3(randomPosition.x, 0f, randomPosition.y);
+        Vector3 spawnPosition = PlayerScript.instance.transform.position + new Vector3(randomPosition.x, 0f, randomPosition.y);
 
         if (Physics.Raycast(spawnPosition + Vector3.up * 50f,
             Vector3.down, out RaycastHit hit, 100f, groundLayer))
