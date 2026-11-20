@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0e288f957c7f024a87208ff4f9d14e2, type: 3}
   m_Name: IcicleSpray
   m_EditorClassIdentifier: Assembly-CSharp::MultiProjectile
-  cardName: IcicleSpray
-  cardColor: 1
+  color: {r: 0.19215685, g: 0.81786555, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: a79483356b390ed40bdb0a64643f5d5d, type: 3}
+  iconShader: {fileID: 2100000, guid: ed74b3a504834ac4e9e9677a5b9ef8b4, type: 2}
+  starCount: 3
   cooldown: 2
   duplicateDelay: 0.3
   channelTime: 0

@@ -6,14 +6,16 @@ using UnityEngine;
 //Card parent class
 public abstract class Card : ScriptableObject
 {
+    [Header("UI Variables")]
+    public Color color;
+    public Sprite icon;
+    public Material iconShader;
+    [Range(0, 3)]
+    public int starCount;
+
     [Header("Common Variables")]
-    //First 2 are needed for UI
-    public string cardName; 
-    public CardColour cardColor;
     public float cooldown;
-
     public float duplicateDelay;
-
     public float channelTime, delayTime;
 
 
@@ -28,10 +30,4 @@ public abstract class Card : ScriptableObject
     }
 
 
-}
-
-//idk.. I was think each card could be part of a subclass or smthm
-public enum CardColour
-{
-    Red, Blue, Green, None
 }

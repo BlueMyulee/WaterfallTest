@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a772b852e766b204b8eb678990f6d164, type: 3}
   m_Name: Crystaline
   m_EditorClassIdentifier: Assembly-CSharp::SpawnObject
-  cardName: Crystaline Eruption
-  cardColor: 0
+  color: {r: 0.89411765, g: 0.45490196, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: d52e2dd46975f414cb1827f676615d99, type: 3}
+  iconShader: {fileID: 2100000, guid: e62c0bd9bf297fa40ab7babeb81927f5, type: 2}
+  starCount: 2
   cooldown: 3
   duplicateDelay: 0.3
   channelTime: 0.5
   delayTime: 0
   objectPrefab: {fileID: 4261807205692977476, guid: 72f7f7648e00ffb4d9472c6b5b7edfe2, type: 3}
   spawnOffset: {x: 0, y: 0, z: 5}
-  delay: 0

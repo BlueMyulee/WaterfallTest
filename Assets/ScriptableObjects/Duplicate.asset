@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 680679fba7b42234c89721ca2eff401e, type: 3}
   m_Name: Duplicate
   m_EditorClassIdentifier: Assembly-CSharp::PlayerVoidCall
-  cardName: Duplicate
-  cardColor: 0
+  color: {r: 0.9900905, g: 1, b: 0.390566, a: 1}
+  icon: {fileID: 21300000, guid: daa547995c0b4284ea290f78792e8d1a, type: 3}
+  iconShader: {fileID: 2100000, guid: 44a63095b3e5f51499fd74dd3708c72b, type: 2}
+  starCount: 2
   cooldown: 1
   duplicateDelay: 0
+  channelTime: 0
+  delayTime: 0
   call: 0

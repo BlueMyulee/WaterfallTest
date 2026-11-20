@@ -12,11 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2400451d41517584f9bbd6ba4f0a1b93, type: 3}
   m_Name: ShockOrb
   m_EditorClassIdentifier: Assembly-CSharp::SingleProjectile
-  cardName: Shock Orb
-  cardColor: 2
+  color: {r: 0.6323041, g: 0.96981126, b: 0.32753995, a: 1}
+  icon: {fileID: 21300000, guid: 7863ddc29548db14885338fba1bca849, type: 3}
+  iconShader: {fileID: 2100000, guid: 35be17d6bc4fdaa46936e75e378c708f, type: 2}
+  starCount: 2
   cooldown: 2
   duplicateDelay: 0.3
   channelTime: 0.2
+  delayTime: 0
   bulletType: 2
   damage: 6
   projectileSpeed: 11

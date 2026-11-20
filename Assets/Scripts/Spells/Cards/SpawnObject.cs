@@ -3,10 +3,10 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SpawnObject", menuName = "Scriptable Objects/SpawnObject")]
 public class SpawnObject : Card
 {
+    [Header("Spawn Object Variables")]
     [SerializeField] private GameObject objectPrefab;
     [SerializeField] private Vector3 spawnOffset;
 
-    [SerializeField] private float delay;
 
     private Vector3 pPos, pFace;
     public override void PlayCard()

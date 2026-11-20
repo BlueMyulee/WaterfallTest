@@ -1,31 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 //AUTHOR: Saturn25
 //This script doubles as the manager for the cards both functionally, and visibly through UI (though pretty hardcoded)
-[RequireComponent(typeof(UIDocument))]
 public class CardManager : MonoBehaviour
 {
     [SerializeField] private Card[] cardObjects; //Cards in the Player's deck (just clarified in inspector for now)
     private Queue<Card> deck; //A queue created from the serialized array above
-    private UIDocument cardVisuals; //UIDocument with the cards
-    private CardElement cardA, cardB, cardC; //all 3 Card UXML Elemnts in the UI Document
+    [SerializeField] private VisualCard cardA, cardB, cardC; //all 3 Cards on UI
     private Card savedCardA, savedCardB, savedCardC; //the actual 3 card scripts (functionally)
 
     void Awake()
     {
-        cardVisuals = GetComponent<UIDocument>();
-
-        //Get card elements
-        CardElement[] cards = cardVisuals.rootVisualElement.Query<CardElement>().Build().ToList().ToArray();
-
-        //Assign the card elements
-        cardA = cards[0];
-        cardB = cards[1];
-        cardC = cards[2];
-
         //Load deck
         deck = new();
         foreach (Card cardObj in cardObjects)
@@ -42,18 +29,15 @@ public class CardManager : MonoBehaviour
         //Take the first 3 cards of the deck and load their into the UXML elemtns
 
         savedCardA= deck.Dequeue(); //remove from deck
-        cardA.cardName = savedCardA.cardName; // give name
-        cardA.cardType = savedCardA.cardColor; // give color
+        cardA.SetValues(savedCardA.color, savedCardA.icon, savedCardA.iconShader, savedCardA.starCount);
         cardA.ready = true; // make the card ready to play
 
         savedCardB = deck.Dequeue();
-        cardB.cardName = savedCardB.cardName;
-        cardB.cardType = savedCardB.cardColor;
+        cardB.SetValues(savedCardB.color, savedCardB.icon, savedCardB.iconShader, savedCardB.starCount);
         cardB.ready = true;
 
         savedCardC = deck.Dequeue();
-        cardC.cardName = savedCardC.cardName;
-        cardC.cardType = savedCardC.cardColor;
+        cardC.SetValues(savedCardC.color, savedCardC.icon, savedCardC.iconShader, savedCardC.starCount);
         cardC.ready = true;
     }
 
@@ -120,8 +104,7 @@ public class CardManager : MonoBehaviour
 
         //Get the next card in the deck and load their values
         savedCardA = deck.Dequeue();
-        cardA.cardName = savedCardA.cardName;
-        cardA.cardType = savedCardA.cardColor;
+        cardA.SetValues(savedCardA.color, savedCardA.icon, savedCardA.iconShader, savedCardA.starCount);
         cardA.ready = true;
     }
 
@@ -131,8 +114,7 @@ public class CardManager : MonoBehaviour
         yield return new WaitForSeconds(totalTime);
         deck.Enqueue(savedCardB);
         savedCardB = deck.Dequeue();
-        cardB.cardName = savedCardB.cardName;
-        cardB.cardType = savedCardB.cardColor;
+        cardB.SetValues(savedCardB.color, savedCardB.icon, savedCardB.iconShader, savedCardB.starCount);
         cardB.ready = true;
     }
 
@@ -142,8 +124,7 @@ public class CardManager : MonoBehaviour
         yield return new WaitForSeconds(totalTime);
         deck.Enqueue(savedCardC);
         savedCardC = deck.Dequeue();
-        cardC.cardName = savedCardC.cardName;
-        cardC.cardType = savedCardC.cardColor;
+        cardC.SetValues(savedCardC.color, savedCardC.icon, savedCardC.iconShader, savedCardC.starCount);
         cardC.ready = true;
     }
 
