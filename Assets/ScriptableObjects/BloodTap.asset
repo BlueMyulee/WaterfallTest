@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2400451d41517584f9bbd6ba4f0a1b93, type: 3}
+  m_Name: BloodTap
+  m_EditorClassIdentifier: Assembly-CSharp::SingleProjectile
+  color: {r: 0.5471698, g: 0.032004245, b: 0.032004245, a: 1}
+  icon: {fileID: 21300000, guid: 7d16fa618beee634cbaaf1db044a5e71, type: 3}
+  iconShader: {fileID: 2100000, guid: 0faa086d481b04844a47e5a52d4e7f05, type: 2}
+  starCount: 2
+  cooldown: 3
+  duplicateDelay: 0.3
+  channelTime: 0.1
+  delayTime: 0.05
+  bulletType: 3
+  damage: 50
+  projectileSpeed: 11

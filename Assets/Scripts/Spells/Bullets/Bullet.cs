@@ -5,8 +5,9 @@ public abstract class Bullet : MonoBehaviour
 {
     [SerializeField] private protected float lifeTime;
     private protected float damage, projSpeed;
+    private protected int pierce;
 
-    private Collider hurtbox;
+    private protected Collider hurtbox;
     private protected float age;
     public BulletType bulletType;
 
@@ -18,17 +19,32 @@ public abstract class Bullet : MonoBehaviour
     {
         this.damage = damage;
         this.projSpeed = projSpeed;
+        
     }
 
-    private protected void Despawn()
+    private protected virtual void Despawn()
     {
         age = 0;
         gameObject.SetActive(false);
         transform.rotation = Quaternion.identity;
+        hurtbox.enabled = false;
     }
 
     public virtual void Fire(Vector3 startPos, Vector3 direction)
     {
 
+    }
+
+    private protected virtual void HitEffects(Health opponentHealth)
+    {
+        opponentHealth.TakeDamage((int)damage);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Health targetHealth = other.GetComponent<Health>();
+        Debug.Log("HIT: " + Time.time);
+        if (targetHealth == null) return;
+        HitEffects(targetHealth);
     }
 }

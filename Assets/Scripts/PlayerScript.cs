@@ -29,6 +29,8 @@ public class PlayerScript : MonoBehaviour
     [NonSerialized] public bool locked;
     private float initialDamp;
 
+    private Health thisHealth;
+
     void Awake()
     {
         instance = this;
@@ -40,6 +42,8 @@ public class PlayerScript : MonoBehaviour
 
         rb = GetComponent<Rigidbody>();
         initialDamp = rb.linearDamping;
+
+        thisHealth = GetComponent<Health>();
     }
 
     private void OnEnable()
@@ -124,11 +128,16 @@ public class PlayerScript : MonoBehaviour
 
     IEnumerator LockSelf(float lockTime)
     {
-        rb.linearDamping = 15;
+        rb.linearDamping = 13;
         locked = true;
         yield return new WaitForSeconds(lockTime);
         locked = false;
         rb.linearDamping = initialDamp;
+    }
+
+    public void HealPlayer(int value)
+    {
+        thisHealth.Heal(value);
     }
 }
 

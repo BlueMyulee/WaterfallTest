@@ -5,6 +5,7 @@ public class Icicle : Bullet
 {
     public override void Fire(Vector3 startPos, Vector3 direction)
     {
+        hurtbox.enabled = true;
         transform.position = startPos;
         transform.LookAt(startPos + direction);
         StartCoroutine(travel(direction.normalized));
@@ -19,6 +20,6 @@ public class Icicle : Bullet
             yield return new WaitForEndOfFrame();
         }
         Despawn();
-        yield break;
     }
+
 }
