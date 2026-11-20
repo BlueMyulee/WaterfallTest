@@ -8,6 +8,7 @@ public class CrystalineErupt : AOEBurst
     [SerializeField] private ParticleSystem particles;
     [SerializeField] private Collider hurtBox;
 
+    [SerializeField] private Vector3 endPos;
 
     [Header("Shake Variables")]
     [SerializeField] private float despawnWarningTime;
@@ -30,7 +31,7 @@ public class CrystalineErupt : AOEBurst
         {
             functionTime += Time.deltaTime;
             float lerpValue = shakeAmplitude * Mathf.Abs(((shakeFrequency * functionTime + 1) % 4) - 2) - shakeAmplitude;
-            transform.localPosition = Vector3.LerpUnclamped(Vector3.zero, Vector3.right, lerpValue);
+            transform.localPosition = Vector3.LerpUnclamped(endPos,endPos + Vector3.right, lerpValue);
         }
     }
 
@@ -42,7 +43,7 @@ public class CrystalineErupt : AOEBurst
     private void FinishMove()
     {
         hurtBox.enabled = false;
-        
+        endPos = transform.localPosition;
     }
 
 }

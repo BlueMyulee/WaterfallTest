@@ -21,4 +21,4 @@ MonoBehaviour:
   channelTime: 0.5
   delayTime: 0
   objectPrefab: {fileID: 4261807205692977476, guid: 72f7f7648e00ffb4d9472c6b5b7edfe2, type: 3}
-  spawnOffset: {x: 0, y: 0, z: 5}
+  spawnOffset: {x: 0, y: -0.95, z: 5}

@@ -29,7 +29,7 @@ public class BloodTap : Icicle
         float damagePerPulse = damage / pulsesLeft * 2;        
         float oldPingPong = Mathf.PingPong(age * tetherTravelTime + 1, 1);
         lastTetherDirection = -1;
-        while (pulsesLeft > 0)
+        while (pulsesLeft > 0 && enemyHealth != null)
         {
             age += Time.deltaTime;
             float newPingPong = Mathf.PingPong(age * tetherTravelTime + 1, 1);
@@ -56,7 +56,9 @@ public class BloodTap : Icicle
                     PlayerScript.instance.HealPlayer((int)(damagePerPulse * healRatio));
                 } else
                 {
+                    
                     enemyHealth.TakeDamage((int)damagePerPulse);
+                    
                 }
                 lastTetherDirection = Mathf.Sign(newPingPong - oldPingPong);
                 pulsesLeft--;
