@@ -2,9 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Attach to Mainmenu (an object that stays active until Start is clicked).
-/// Assign every gameplay system/root in Gameplay Objects, including spawners and HUD.
-/// Keep EventSystem and Mainmenu outside those roots.
+/// Main menu controller. Keeps gameplay disabled until START is pressed.
+/// ReturnToMainMenu resets the START guard, allowing another START click.
 /// </summary>
 public class StartMenuController : MonoBehaviour
 {
@@ -26,23 +25,28 @@ public class StartMenuController : MonoBehaviour
         Time.timeScale = 1f;
         gameStarted = false;
 
-        if (gameplayObjects != null)
-        {
-            foreach (GameObject target in gameplayObjects)
-            {
-                if (target != null && target != startMenu &&
-                    !startMenu.transform.IsChildOf(target.transform) &&
-                    !target.transform.IsChildOf(startMenu.transform))
-                {
-                    target.SetActive(false);
-                }
-            }
-        }
-
+        SetGameplayActive(false);
         startMenu.SetActive(true);
+
         if (startButton != null) startButton.onClick.AddListener(StartGame);
-        else Debug.LogWarning("StartMenuController: Assign START Button in the Inspector.", this);
+        else Debug.LogWarning("StartMenuController: Assign START Button in Inspector.", this);
+
         if (exitButton != null) exitButton.onClick.AddListener(ExitGame);
+    }
+
+    private void SetGameplayActive(bool active)
+    {
+        if (gameplayObjects == null) return;
+
+        foreach (GameObject target in gameplayObjects)
+        {
+            if (target == null || target == startMenu) continue;
+            // Never disable Mainmenu (or an ancestor containing it).
+            if (startMenu.transform.IsChildOf(target.transform) ||
+                target.transform.IsChildOf(startMenu.transform)) continue;
+
+            target.SetActive(active);
+        }
     }
 
     public void StartGame()
@@ -50,15 +54,20 @@ public class StartMenuController : MonoBehaviour
         if (gameStarted) return;
         gameStarted = true;
         Time.timeScale = 1f;
-        if (gameplayObjects != null)
-        {
-            foreach (GameObject target in gameplayObjects)
-            {
-                if (target != null && target != startMenu)
-                    target.SetActive(true);
-            }
-        }
+
+        SetGameplayActive(true);
         startMenu.SetActive(false);
+    }
+
+    /// <summary>Call after the pause menu's closing animation finishes.</summary>
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SetGameplayActive(false);
+        gameStarted = false; // IMPORTANT: lets the START button work a second time
+        startMenu.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     public void ExitGame()
