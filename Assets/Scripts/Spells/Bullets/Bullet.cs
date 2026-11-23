@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
-public abstract class Bullet : MonoBehaviour
+public abstract class Bullet : MonoBehaviour, IPoolable
 {
     [SerializeField] private protected float lifeTime;
     private protected float damage, projSpeed;
@@ -43,8 +43,22 @@ public abstract class Bullet : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         Health targetHealth = other.GetComponent<Health>();
-        Debug.Log("HIT: " + Time.time);
         if (targetHealth == null) return;
         HitEffects(targetHealth);
+    }
+
+    public void Spawn()
+    {
+        throw new System.NotImplementedException();
+    }
+
+    void IPoolable.Despawn()
+    {
+        Despawn();
+    }
+
+    public int GetTypeIndex()
+    {
+        return (int)bulletType;
     }
 }

@@ -30,7 +30,7 @@ public class Health : MonoBehaviour
 
     public int CurrentHealth { get; private set; }
     public int MaxHealth { get; private set; }
-    public bool IsDead => CurrentHealth <= 0;
+    //public bool IsDead => CurrentHealth <= 0;
 
     public event Action<int, bool> OnDamaged;
     public event Action<int> OnHealed;
@@ -62,7 +62,7 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int amount, bool isCrit = false)
     {
-        if (IsDead || amount <= 0)
+        if (amount <= 0)
             return;
 
         CurrentHealth = Mathf.Max(CurrentHealth - amount, 0);
@@ -70,13 +70,13 @@ public class Health : MonoBehaviour
         OnDamaged?.Invoke(amount, isCrit);
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
 
-        if (IsDead)
+        if (CurrentHealth <= 0)
             Die();
     }
 
     public void Heal(int amount)
     {
-        if (IsDead || amount <= 0)
+        if (amount <= 0)
             return;
 
         int oldHealth = CurrentHealth;

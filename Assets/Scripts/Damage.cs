@@ -29,7 +29,7 @@ public class Damage : MonoBehaviour
     // A roll of 1 to 5 gives a critical multiplier of 1.1 to 1.5.
     public void Attack(Health target)
         {
-            if (target == null || target.IsDead) return;
+            if (target == null) return;
     
             int baseDamage = GetBaseDamage();
             bool isCrit = Random.value < critChance;

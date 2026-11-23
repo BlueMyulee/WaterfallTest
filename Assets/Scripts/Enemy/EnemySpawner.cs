@@ -1,12 +1,12 @@
 
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
     [Header("Enemy Settings")]
-    [SerializeField] private List<GameObject> enemyPrefabs;
-    [SerializeField] private float spawnInterval = 3f;
+    [SerializeField] private EnemyWave[] waves;
     [SerializeField] private float spawnRadius = 10f;
 
     [SerializeField] private float EnemyY = 0f;
@@ -14,41 +14,56 @@ public class EnemySpawner : MonoBehaviour
 
     [SerializeField] private LayerMask groundLayer;
 
+    private Pool[] pools;
+    
+    
     private float timer;
-    private List<GameObject> spawnedEnemies = new List<GameObject>();
-
-    private void Update()
+    private void Awake()
     {
-        spawnedEnemies.RemoveAll(enemy => enemy == null);
-
-        if (spawnedEnemies.Count >= MaxEnemy) {return;}
-
-        timer += Time.deltaTime;
-
-        if (timer >= spawnInterval)
-        {
-            SpawnEnemy();
-            timer = 0f;
-        }
+        pools = new Pool[Enum.GetNames(typeof(EnemyType)).Length];
     }
 
-    private void SpawnEnemy()
+    private void Start()
     {
-        if (enemyPrefabs.Count == 0) {return;}
-        GameObject enemy = enemyPrefabs[Random.Range(0, enemyPrefabs.Count)];
+        InvokeRepeating("SpawnEnemyGroup", 1, 3);
+    }
+    private void Update()
+    {
+    }
 
-        Vector2 randomPosition = Random.insideUnitCircle * spawnRadius;
+    private void SpawnEnemyGroup()
+    {
+        EnemyWave.EnemyGroup group = waves[0].groups[0];
+        Vector2 randomPoint = new Vector2(UnityEngine.Random.value, UnityEngine.Random.value).normalized;
+        float groupAngle = Vector2.Angle(Vector2.up, randomPoint);
+        Vector2 finalPoint = randomPoint  * spawnRadius;
 
-        Vector3 spawnPosition = PlayerScript.instance.transform.position + new Vector3(randomPosition.x, 0f, randomPosition.y);
-
-        if (Physics.Raycast(spawnPosition + Vector3.up * 50f,
-            Vector3.down, out RaycastHit hit, 100f, groundLayer))
+        Vector3 spawnPosition = PlayerScript.instance.transform.position + new Vector3(finalPoint.x, 0f, finalPoint.y);
+        for (int i = 0; i < group.spawns.Length; i++)
         {
-            // Enemy Y position
-            spawnPosition = new Vector3(hit.point.x, EnemyY, hit.point.z);
-            
-            GameObject newEnemy = Instantiate(enemy, spawnPosition, Quaternion.identity);
-            spawnedEnemies.Add(newEnemy);
+            Vector3 newEnemySpawn = group.spawns[i].localPositionToSpawn;
+            float localAngle = Vector3.Angle(Vector3.forward, newEnemySpawn);
+            float finalAngle = localAngle + groupAngle;
+            newEnemySpawn = spawnPosition + new Vector3(newEnemySpawn.x * Mathf.Cos(groupAngle), 0f, newEnemySpawn.z * Mathf.Sin(groupAngle))  ;
+
+            if (Physics.Raycast(newEnemySpawn + Vector3.up * 50f, Vector3.down, out RaycastHit hit, 100f, groundLayer))
+            {
+                spawnPosition = new Vector3(hit.point.x, hit.point.y+1, hit.point.z);
+                SpawnEnemy(group.spawns[i].enemy, spawnPosition);
+            }
         }
+        
+
+
+    }
+
+    private void SpawnEnemy(EnemyType enemyType, Vector3 pos)
+    {
+        int poolIndex = (int)enemyType;
+        if (pools[poolIndex] == null) pools[poolIndex] = PoolManager.instance.GetPool(enemyType);
+        Enemy newEnemy = (Enemy)pools[poolIndex].RequestObject();
+        if (newEnemy == null) return;
+        newEnemy.transform.position = pos;
+        newEnemy.Spawn();
     }
 }

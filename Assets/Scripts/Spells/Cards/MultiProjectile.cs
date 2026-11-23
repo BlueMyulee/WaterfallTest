@@ -5,7 +5,7 @@ enum SpreadType
     Even, Random
 }
 
-[CreateAssetMenu(fileName = "MultiProjectile", menuName = "Scriptable Objects/MultiProjectile")]
+[CreateAssetMenu(fileName = "MultiProjectile", menuName = "Scriptable Objects/Cards/MultiProjectile")]
 
 public class MultiProjectile : SingleProjectile
 {
@@ -28,7 +28,7 @@ public class MultiProjectile : SingleProjectile
     private void FireEven()
     {
 
-        BulletPool pool = BulletPoollManager.instance.GetPool(bulletType); //Get Bullet Pool
+        Pool pool = PoolManager.instance.GetPool(bulletType); //Get Bullet Pool
 
         Vector3 middle = PlayerScript.instance.facing;
         float midAngle = Mathf.Atan2(middle.z, middle.x);
@@ -40,7 +40,7 @@ public class MultiProjectile : SingleProjectile
 
         for (int i = 0; i < bulCount; i++)
         {
-            Bullet bul = pool.RequestBullet(); //Get Bullet
+            Bullet bul = (Bullet)pool.RequestObject(); //Get Bullet
             if (bul == null) return; //Verify Bullet
             bul.SetStats(damage, projectileSpeed); // Set Bullet Values
             bul.Fire(PlayerScript.instance.transform.position, Vector3.Slerp(spreadBound1, spreadBound2, (i + 0.5f)/bulCount)); 

@@ -129,8 +129,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0db2ec502ba6c14b8a07a066d11b209, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 250
-  currentHealth: 250
+  healthByTag:
+  - tag: Player
+    maxHealth: 100
+  - tag: Enemy1
+    maxHealth: 50
+  - tag: Enemy2
+    maxHealth: 100
+  - tag: Enemy3
+    maxHealth: 200
+  defaultMaxHealth: 100
+  destroyOnDeath: 1
+  destroyDelay: 0
 --- !u!114 &1345995988441311566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143,10 +153,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09568178fff90b84a88380d1aab04c73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  enemyType: 1
   moveSpeed: 3
   detectionRange: 10
   attackRange: 2
-  currentState: 0
 --- !u!54 &8296360645118943727
 Rigidbody:
   m_ObjectHideFlags: 0

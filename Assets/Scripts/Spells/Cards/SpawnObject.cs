@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SpawnObject", menuName = "Scriptable Objects/SpawnObject")]
+[CreateAssetMenu(fileName = "SpawnObject", menuName = "Scriptable Objects/Cards/SpawnObject")]
 public class SpawnObject : Card
 {
     [Header("Spawn Object Variables")]

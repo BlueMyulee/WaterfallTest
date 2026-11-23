@@ -2085,12 +2085,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 584320043}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1066087184}
+  m_Father: {fileID: 1354466017}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &584320045
 MonoBehaviour:
@@ -2105,7 +2105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   capacity: 8
-  bulletPrefab: {fileID: 5109889603549294603, guid: 285d74b6c9432884394e6fe6d1369adc, type: 3}
+  poolablePrefab: {fileID: 5109889603549294603, guid: 285d74b6c9432884394e6fe6d1369adc, type: 3}
 --- !u!1 &655923259
 GameObject:
   m_ObjectHideFlags: 0
@@ -2740,6 +2740,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 794040369}
   m_CullTransparentMesh: 1
+--- !u!1 &862918849
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 862918850}
+  - component: {fileID: 862918851}
+  m_Layer: 0
+  m_Name: TankPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &862918850
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862918849}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1573088388}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &862918851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862918849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d135effb77c35b940928899cf7ef172e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pool
+  capacity: 10
+  poolablePrefab: {fileID: 1495300582011818810, guid: cf71f305c7efd90468066453eba2a8b2, type: 3}
 --- !u!1 &868437120
 GameObject:
   m_ObjectHideFlags: 0
@@ -3265,8 +3311,8 @@ GameObject:
   - component: {fileID: 1066087184}
   - component: {fileID: 1066087185}
   m_Layer: 0
-  m_Name: BulletPoolManager
-  m_TagString: Untagged
+  m_Name: PoolManager
+  m_TagString: GameController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3284,9 +3330,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2125416090}
-  - {fileID: 1664183741}
-  - {fileID: 584320044}
+  - {fileID: 1354466017}
+  - {fileID: 1573088388}
   m_Father: {fileID: 1852475149}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1066087185
@@ -3301,6 +3346,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26f949194bff74645954a4c30a188faf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPoollManager
+  bulletPoolParent: {fileID: 1354466016}
+  enemyPoolParent: {fileID: 1573088387}
 --- !u!1 &1103177504
 GameObject:
   m_ObjectHideFlags: 0
@@ -4159,6 +4206,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0db2ec502ba6c14b8a07a066d11b209, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+<<<<<<< Updated upstream
+=======
+  healthByTag:
+  - tag: Player
+    maxHealth: 100
+  - tag: Enemy1
+    maxHealth: 50
+  - tag: Enemy2
+    maxHealth: 100
+  - tag: Enemy3
+    maxHealth: 200
+  defaultMaxHealth: 100
+  destroyOnDeath: 0
+  destroyDelay: 0
+--- !u!1 &1354466016
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1354466017}
+  m_Layer: 0
+  m_Name: BulletPools
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1354466017
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354466016}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2125416090}
+  - {fileID: 1664183741}
+  - {fileID: 584320044}
+  m_Father: {fileID: 1066087184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+>>>>>>> Stashed changes
 --- !u!224 &1413082278 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2093353855821958468, guid: 6f146b69d2209a341876ec6e4038b17c, type: 3}
@@ -5014,6 +5110,39 @@ RectTransform:
   m_AnchoredPosition: {x: 15, y: 15.02301}
   m_SizeDelta: {x: 250, y: 215}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1573088387
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1573088388}
+  m_Layer: 0
+  m_Name: EnemyPools
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1573088388
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1573088387}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1954631655}
+  - {fileID: 862918850}
+  m_Father: {fileID: 1066087184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1579145430
 GameObject:
   m_ObjectHideFlags: 0
@@ -5174,10 +5303,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a289d66a86848994db50c18786379f5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefabs:
-  - {fileID: 3142928546262143736, guid: 3b28ee2d5a252a7418a2d84e81ac38c7, type: 3}
-  - {fileID: 1495300582011818810, guid: cf71f305c7efd90468066453eba2a8b2, type: 3}
-  spawnInterval: 3
+  waves:
+  - {fileID: 11400000, guid: d5c656b3fa2c0da4a84274c40fe7e336, type: 2}
   spawnRadius: 10
   EnemyY: 4
   MaxEnemy: 10
@@ -5224,12 +5351,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1664183740}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1066087184}
+  m_Father: {fileID: 1354466017}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1664183742
 MonoBehaviour:
@@ -5244,7 +5371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   capacity: 3
-  bulletPrefab: {fileID: 4612941750863413200, guid: 2e410fb39ba3f5a40b4b912993d600bf, type: 3}
+  poolablePrefab: {fileID: 4612941750863413200, guid: 2e410fb39ba3f5a40b4b912993d600bf, type: 3}
 --- !u!1 &1665281347
 GameObject:
   m_ObjectHideFlags: 0
@@ -6171,6 +6298,52 @@ RectTransform:
   m_AnchoredPosition: {x: 830, y: 471}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1954631654
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1954631655}
+  - component: {fileID: 1954631656}
+  m_Layer: 0
+  m_Name: PeonPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1954631655
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954631654}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1573088388}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1954631656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954631654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d135effb77c35b940928899cf7ef172e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pool
+  capacity: 20
+  poolablePrefab: {fileID: 3142928546262143736, guid: 3b28ee2d5a252a7418a2d84e81ac38c7, type: 3}
 --- !u!1 &1956103688
 GameObject:
   m_ObjectHideFlags: 0
@@ -6432,12 +6605,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2125416089}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1066087184}
+  m_Father: {fileID: 1354466017}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2125416091
 MonoBehaviour:
@@ -6452,7 +6625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   capacity: 17
-  bulletPrefab: {fileID: 4612941750863413200, guid: 47bddfa249f71334bba3916a6fa1f67f, type: 3}
+  poolablePrefab: {fileID: 4612941750863413200, guid: 47bddfa249f71334bba3916a6fa1f67f, type: 3}
 --- !u!4 &2126801358 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8154519247483857409, guid: 74b9c927ba4a79b4cb4e9040540d6069, type: 3}

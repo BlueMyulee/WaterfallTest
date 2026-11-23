@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SingleProjectile", menuName = "Scriptable Objects/SingleProjectile")]
+[CreateAssetMenu(fileName = "SingleProjectile", menuName = "Scriptable Objects/Cards/SingleProjectile")]
 
 //AUTHOR: Saturn25
 //This Card fires a single projectile in the direction the player is facing.
@@ -15,8 +15,8 @@ public class SingleProjectile : Card
     public override void PlayCard()
     {
         base.PlayCard();
-        BulletPool pool = BulletPoollManager.instance.GetPool(bulletType); //Get Bullet Pool
-        Bullet bul = pool.RequestBullet(); //Get Bullet
+        Pool pool = PoolManager.instance.GetPool(bulletType); //Get Bullet Pool
+        Bullet bul = (Bullet)pool.RequestObject(); //Get Bullet
         if (bul == null) return; //Verify Bullet
         bul.SetStats(damage, projectileSpeed); // Set Bullet Values
         bul.Fire(PlayerScript.instance.transform.position, PlayerScript.instance.facing); //Fire Bullet from player

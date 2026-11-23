@@ -48,7 +48,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
-        if (playerHealth != null && playerHealth.IsDead)
+        if (playerHealth != null)
             return;
 
         if (attackAction.WasPressedThisFrame()
