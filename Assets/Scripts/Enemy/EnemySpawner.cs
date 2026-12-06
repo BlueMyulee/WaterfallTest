@@ -60,10 +60,13 @@ public class EnemySpawner : MonoBehaviour
     private void SpawnEnemy(EnemyType enemyType, Vector3 pos)
     {
         int poolIndex = (int)enemyType;
-        if (pools[poolIndex] == null) pools[poolIndex] = PoolManager.instance.GetPool(enemyType);
-        Enemy newEnemy = (Enemy)pools[poolIndex].RequestObject();
+        if (PoolManager.instance == null){return;}
+        if (pools[poolIndex] == null){pools[poolIndex] = PoolManager.instance.GetPool(enemyType);}
+        if (pools[poolIndex] == null){return;}
+        Enemy newEnemy = pools[poolIndex].RequestObject() as Enemy;
         if (newEnemy == null) return;
         newEnemy.transform.position = pos;
         newEnemy.Spawn();
     }
+
 }
