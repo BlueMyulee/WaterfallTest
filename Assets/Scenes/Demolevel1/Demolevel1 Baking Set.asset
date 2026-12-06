@@ -124,7 +124,7 @@ MonoBehaviour:
     m_Keys:
     - 8d1e25183d91ae64ba5e12d73bcb4d1c
     m_Values:
-    - hasProbeVolume: 1
+    - hasProbeVolume: 0
       bakeScene: 1
       bounds:
         m_Center: {x: 0, y: 0, z: 0}
