@@ -20,6 +20,16 @@ MonoBehaviour:
       localPositionToSpawn: {x: 0, y: 0, z: 0}
     - enemy: 0
       localPositionToSpawn: {x: -1.5, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -1.5, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -1.5, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -1.5, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -1.5, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -1.5, y: 0, z: 0}
   - spawns:
     - enemy: 0
       localPositionToSpawn: {x: 12, y: 0, z: 0}
@@ -29,4 +39,114 @@ MonoBehaviour:
       localPositionToSpawn: {x: -2, y: 0, z: 0}
     - enemy: 0
       localPositionToSpawn: {x: 0, y: 0, z: 2}
-  spawnInterval: 0.4
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+  - spawns:
+    - enemy: 0
+      localPositionToSpawn: {x: 12, y: 0, z: 0}
+    - enemy: 1
+      localPositionToSpawn: {x: 0, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -2, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+  - spawns:
+    - enemy: 0
+      localPositionToSpawn: {x: 12, y: 0, z: 0}
+    - enemy: 1
+      localPositionToSpawn: {x: 0, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -2, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+  - spawns:
+    - enemy: 0
+      localPositionToSpawn: {x: 12, y: 0, z: 0}
+    - enemy: 1
+      localPositionToSpawn: {x: 0, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -2, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+  - spawns:
+    - enemy: 0
+      localPositionToSpawn: {x: 12, y: 0, z: 0}
+    - enemy: 1
+      localPositionToSpawn: {x: 0, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -2, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+  - spawns:
+    - enemy: 0
+      localPositionToSpawn: {x: 12, y: 0, z: 0}
+    - enemy: 1
+      localPositionToSpawn: {x: 0, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -2, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+  - spawns:
+    - enemy: 0
+      localPositionToSpawn: {x: 12, y: 0, z: 0}
+    - enemy: 1
+      localPositionToSpawn: {x: 0, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: -2, y: 0, z: 0}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+    - enemy: 0
+      localPositionToSpawn: {x: 0, y: 0, z: 2}
+  spawnInterval: 0.1

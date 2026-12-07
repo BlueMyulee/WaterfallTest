@@ -1,0 +1,5 @@
+newmtl FloorTex1
+map_Kd FloorTex1.png
+Kd 1 1 1
+d 1
+
