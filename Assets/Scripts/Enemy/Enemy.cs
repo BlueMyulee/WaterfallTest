@@ -27,7 +27,6 @@ public abstract class Enemy : MonoBehaviour, IPoolable
 
     public virtual void Spawn()
     {
-        health.Heal(health.MaxHealth - health.CurrentHealth);
         gameObject.SetActive(true);
     }
 

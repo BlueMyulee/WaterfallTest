@@ -102,7 +102,7 @@ public class Damage : MonoBehaviour
     {
         if (debugTarget == null)
             return;
-        debugTarget.ResetHealth();
+        //debugTarget.ResetHealth();
         Debug.Log($"[Debug] Reset {debugTarget.name} to {debugTarget.MaxHealth}");
     }
 }

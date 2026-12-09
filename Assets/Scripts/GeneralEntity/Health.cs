@@ -5,22 +5,6 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [Serializable]
-    public class TagHealth
-    {
-        public string tag;
-        public int maxHealth;
-    }
-
-    [Header("Health per Tag")]
-    [SerializeField]
-    private List<TagHealth> healthByTag = new List<TagHealth>
-    {
-        new TagHealth { tag = "Player", maxHealth = 100 },
-        new TagHealth { tag = "Enemy1", maxHealth = 50 },
-        new TagHealth { tag = "Enemy2", maxHealth = 100 },
-        new TagHealth { tag = "Enemy3", maxHealth = 200 },
-    };
 
     [SerializeField] private int defaultMaxHealth = 100;
 
@@ -37,27 +21,16 @@ public class Health : MonoBehaviour
     public event Action<int, int> OnHealthChanged;
     public event Action OnDeath;
 
-    private void Awake()
-    {
-        MaxHealth = GetHealth(gameObject.tag);
-        CurrentHealth = MaxHealth;
-    }
 
     private void Start()
     {
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 
-    private int GetHealth(string objectTag)
+    public void ResetHealth(float multiplier)
     {
-        foreach (TagHealth entry in healthByTag)
-        {
-            if (entry.tag == objectTag)
-                return entry.maxHealth;
-        }
-
-        Debug.LogWarning($"[Health] No health set for tag '{objectTag}' on {name}. Using default ({defaultMaxHealth}).", this);
-        return defaultMaxHealth;
+        MaxHealth = (int)(defaultMaxHealth * multiplier);
+        CurrentHealth = MaxHealth;
     }
 
     public void TakeDamage(int amount, bool isCrit = false)
@@ -90,11 +63,6 @@ public class Health : MonoBehaviour
         }
     }
 
-    public void ResetHealth()
-    {
-        CurrentHealth = MaxHealth;
-        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
-    }
 
     public void Die()
     {
@@ -103,7 +71,5 @@ public class Health : MonoBehaviour
 
         if (destroyOnDeath)
             Destroy(gameObject, destroyDelay);
-
-        GameObject.FindWithTag("Scora").GetComponent<TextMeshProUGUI>().SetText($"{Convert.ToInt32(GameObject.FindWithTag("Scora").GetComponent<TextMeshProUGUI>().text) + 100}");
     }
 }

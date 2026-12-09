@@ -129,16 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0db2ec502ba6c14b8a07a066d11b209, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  healthByTag:
-  - tag: Player
-    maxHealth: 100
-  - tag: Enemy1
-    maxHealth: 50
-  - tag: Enemy2
-    maxHealth: 100
-  - tag: Enemy3
-    maxHealth: 200
-  defaultMaxHealth: 100
+  defaultMaxHealth: 150
   destroyOnDeath: 1
   destroyDelay: 0
 --- !u!114 &1345995988441311566
