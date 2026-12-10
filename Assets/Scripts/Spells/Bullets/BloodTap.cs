@@ -22,6 +22,7 @@ public class BloodTap : Icicle
     }
     private IEnumerator TetherEnemy(Health enemyHealth)
     {
+        
         age = 0;
         tether.enabled = true;
         int lineMidpoint = tether.positionCount / 2;
@@ -29,7 +30,7 @@ public class BloodTap : Icicle
         float damagePerPulse = damage / pulsesLeft * 2;        
         float oldPingPong = Mathf.PingPong(age * tetherTravelTime + 1, 1);
         lastTetherDirection = -1;
-        while (pulsesLeft > 0 && enemyHealth != null)
+        while (pulsesLeft > 0 && enemyHealth.CurrentHealth > 0f)
         {
             age += Time.deltaTime;
             float newPingPong = Mathf.PingPong(age * tetherTravelTime + 1, 1);

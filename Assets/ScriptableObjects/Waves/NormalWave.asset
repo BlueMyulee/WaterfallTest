@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6fe61a34da0643f4db674d7a326f4d9f, type: 3}
-  m_Name: TestWave
+  m_Name: NormalWave
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWave
-  cost: 1
+  cost: 2
   spawns:
   - enemy: 0
     localPositionToSpawn: {x: -1.5, y: 0, z: 0}

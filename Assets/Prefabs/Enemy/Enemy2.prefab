@@ -130,7 +130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   defaultMaxHealth: 150
-  destroyOnDeath: 1
+  destroyOnDeath: 0
   destroyDelay: 0
 --- !u!114 &1345995988441311566
 MonoBehaviour:
