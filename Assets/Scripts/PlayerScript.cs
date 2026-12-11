@@ -2,9 +2,11 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerScript : MonoBehaviour
 {
+    public float dmgcooldown = 0;
     public static PlayerScript instance;
     public InputActionAsset inputActions;
     private InputAction moveAction;
@@ -101,11 +103,40 @@ public class PlayerScript : MonoBehaviour
         model.transform.forward = new Vector3(facing.x, model.transform.forward.y, facing.z);
         facing = new Vector3(facing.x, 0f, facing.z);
 
+        if(dmgcooldown > 0)
+        {
+            dmgcooldown -= 1 * Time.deltaTime;
+        }
+
+        if (thisHealth.CurrentHealth <= 0)
+            SceneManager.LoadScene("Gameover");
+       
 
 
+    }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        {
+            if(dmgcooldown <= 0)
+            {
+                gameObject.GetComponent<Health>().CurrentHealth -= 5;
+                dmgcooldown = 2;
+            }
+        }    
+    }
 
-
+    private void OnCollisionStay(Collision collision)
+    {
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        {
+            if (dmgcooldown <= 0)
+            {
+                gameObject.GetComponent<Health>().CurrentHealth -= 5;
+                dmgcooldown = 2;
+            }
+        }
     }
 
     private void SkillA(InputAction.CallbackContext context)

@@ -2,18 +2,20 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Health : MonoBehaviour
 {
-
+    public Image imagur;
+    public TextMeshProUGUI texte;
     [SerializeField] private int defaultMaxHealth = 100;
 
     [Header("Death")]
     [SerializeField] private bool destroyOnDeath = true;
     [SerializeField] private float destroyDelay = 0f;
 
-    public int CurrentHealth { get; private set; }
-    public int MaxHealth { get; private set; }
+    public int CurrentHealth = 100;
+    public int MaxHealth = 100;
     //public bool IsDead => CurrentHealth <= 0;
 
     public event Action<int, bool> OnDamaged;
@@ -21,6 +23,12 @@ public class Health : MonoBehaviour
     public event Action<int, int> OnHealthChanged;
     public event Action OnDeath;
 
+
+    private void Update()
+    {
+        imagur.fillAmount = CurrentHealth * 0.01f;
+        texte.SetText($"{CurrentHealth}/{MaxHealth}");
+    }
 
     private void Start()
     {
