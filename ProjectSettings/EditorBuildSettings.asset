@@ -8,6 +8,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Demolevel1.unity
     guid: 8d1e25183d91ae64ba5e12d73bcb4d1c
+  - enabled: 1
+    path: Assets/Scenes/Gameover.unity
+    guid: 7b92d15dbb29c2a4986d35c9e434cbf9
+  - enabled: 1
+    path: Assets/Scenes/Level2_diff_med.unity
+    guid: 6532bec2f3de08645aeac72760b83591
+  - enabled: 1
+    path: Assets/Scenes/GameWin.unity
+    guid: 41cc52083877cbb49acffc6b627dcbc9
+  - enabled: 1
+    path: Assets/Scenes/Level3_diff_high.unity
+    guid: 9d6a707be08eea44488aa92e0e717084
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   m_UseUCBPForAssetBundles: 0
